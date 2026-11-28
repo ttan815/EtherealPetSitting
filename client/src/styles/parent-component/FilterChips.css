@@ -1,0 +1,33 @@
+/* Pill tabs with counts (Figma "Tabs" > "Tab / Pending") */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--color-cream);
+  border: 1px solid rgba(206, 182, 144, 0.7);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--color-dark-brown);
+  cursor: pointer;
+}
+
+.filter-chip-active {
+  background: var(--color-brown);
+  border-color: var(--color-brown);
+  color: var(--color-blush);
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}

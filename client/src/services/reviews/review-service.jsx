@@ -1,4 +1,4 @@
-import { REVIEW_DAY_MS } from "../../constants/reviews/reviews";
+import { REVIEW_DAY_MS, REVIEW_STATUS } from "../../constants/reviews/reviews";
 
 const HOMEPAGE_REVIEWS = [
     {
@@ -24,9 +24,9 @@ const PUBLIC_REVIEWS = [
 ];
 
 const PENDING_REVIEWS = [
-    { id: "review-sarah", rating: 5, text: "Took such good care of our pup. Updates after every visit!", customerName: "Sarah M.", service: "Dog Walking", submittedAt: () => new Date(Date.now() - 2 * REVIEW_DAY_MS) },
-    { id: "review-priya", rating: 5, text: "So organized with our cat’s medication. Highly recommend.", customerName: "Priya K.", service: "Medication", submittedAt: () => new Date(Date.now() - 5 * REVIEW_DAY_MS) },
-    { id: "review-kevin", rating: 4, text: "Great with our anxious lab. Would book again.", customerName: "Kevin P.", service: "Overnight Stay", submittedAt: () => new Date(Date.now() - 6 * REVIEW_DAY_MS) },
+    { id: "review-sarah", rating: 5, text: "Took such good care of our pup. Updates after every visit!", customerName: "Sarah M.", petName: "Biscuit", service: "Dog Walking", visitDate: new Date(2026, 8, 26), submittedAt: () => new Date(Date.now() - 2 * REVIEW_DAY_MS) },
+    { id: "review-priya", rating: 5, text: "So organized with our cat’s medication. Highly recommend.", customerName: "Priya K.", petName: "Mochi", service: "Medication", visitDate: new Date(2026, 8, 23), submittedAt: () => new Date(Date.now() - 5 * REVIEW_DAY_MS) },
+    { id: "review-kevin", rating: 4, text: "Great with our anxious lab. Would book again.", customerName: "Kevin P.", petName: "Max", service: "Overnight Stay", visitDate: new Date(2026, 8, 20), submittedAt: () => new Date(Date.now() - 6 * REVIEW_DAY_MS) },
 ];
 let pendingReviewIds = PENDING_REVIEWS.map((review) => review.id);
 
@@ -35,6 +35,11 @@ const APPROVED_REVIEWS = [
     { id: "review-jon", rating: 4, petName: "Biscuit", text: "Easy booking and great communication.", customerName: "Jon D.", service: "Dog Walking", approvedAt: () => new Date(Date.now() - 3 * REVIEW_DAY_MS) },
 ];
 let approvedReviews = APPROVED_REVIEWS.map((review) => ({ ...review, approvedAt: review.approvedAt() }));
+
+const REJECTED_REVIEWS = [
+    { id: "review-kevin-walk", rating: 5, petName: "Max", text: "Great walks! Text me anytime at (510) 555-0187 if you have openings.", customerName: "Kevin P.", service: "Dog Walking", reason: "Your review included a phone number, so we couldn’t post it. Feel free to submit it again without it!", rejectedAt: new Date(2026, 8, 26) },
+];
+let rejectedReviews = REJECTED_REVIEWS.map((review) => ({ ...review }));
 
 /**
  * Fetches the most recently approved reviews, newest first.
@@ -45,6 +50,21 @@ export function getApprovedReviews(limit = 5) {
     const temp = [...approvedReviews]
         .sort((a, b) => b.approvedAt - a.approvedAt)
         .slice(0, limit); // Result from fetch()
+    return temp;
+}
+
+/**
+ * Fetches every approved or rejected review for the admin Reviews tabs, newest first.
+ * Pending reviews come from getPendingReviews().
+ * @param {string} status REVIEW_STATUS.APPROVED or REVIEW_STATUS.REJECTED.
+ * @returns {Object[]} Reviews with that status, or an empty list for any other status.
+ */
+export function getReviews(status) {
+    const temp = status === REVIEW_STATUS.APPROVED
+        ? getApprovedReviews(approvedReviews.length)
+        : status === REVIEW_STATUS.REJECTED
+            ? [...rejectedReviews].sort((a, b) => b.rejectedAt - a.rejectedAt)
+            : []; // Result from fetch()
     return temp;
 }
 

@@ -1,0 +1,22 @@
+/* Status tabs and review cards on the admin Reviews page (Figma "Tabs" + review list) */
+.review-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-list-empty {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-brown);
+}
