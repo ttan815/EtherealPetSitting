@@ -11,16 +11,18 @@ import {
     shiftDate,
 } from "../../../services/owner-dashboard/appointment-service";
 import { DEFAULT_FILTERS } from "../../../constants/appointments/appointment";
-import { DeclineBookingPopup, RescheduleModal } from "./AppointmentRowActions";
+import { RescheduleModal } from "./AppointmentRowActions";
+import DeclineBookingPopup from "../../popup/DeclineBookingPopup";
 import "../../../styles/owner-dashboard/appointments/Appointments.css";
 import NewAppointmentButton from "../../action-button/NewAppointmentButton";
 
 /**
  * Renders the Appointments section: header, status tabs, filters, table, popups and toast.
  * @param {Function} onRequestCountChange Optional; called with the number of booking requests so the sidebar badge stays in sync.
+ * @param {string} role Who is viewing, "owner" or "admin"; admins do not see price, payment or sitter assignment.
  * @returns {JSX.Element} The Appointments section.
  */
-export default function Appointments({ onRequestCountChange }) {
+export default function Appointments({ onRequestCountChange, role = "owner" }) {
     const [sitters] = useState(getSitters);
     const [services] = useState(getServices);
     const [appointments, setAppointments] = useState([]);
@@ -129,7 +131,7 @@ export default function Appointments({ onRequestCountChange }) {
                 services={services}
             />
 
-            <AppointmentTable appointments={visible} activeTab={activeTab} handlers={handlers} sitters={sitters} />
+            <AppointmentTable appointments={visible} activeTab={activeTab} handlers={handlers} sitters={sitters} role={role} />
 
             {detailsAppointment && (
                 <AppointmentDetailsPopup
@@ -138,6 +140,7 @@ export default function Appointments({ onRequestCountChange }) {
                     onClose={closeDetails}
                     onChange={(updated) => updateAppointment(updated.id, updated)}
                     handlers={handlers}
+                    role={role}
                 />
             )}
 
