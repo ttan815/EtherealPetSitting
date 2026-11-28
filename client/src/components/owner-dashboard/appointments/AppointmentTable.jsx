@@ -33,84 +33,132 @@ export function StatusPill({ status }) {
     );
 }
 
+// table columns; ownerOnly columns are dropped when the viewer is an admin
+// TODO: reusable <DataTable> component not available
+const APPOINTMENT_COLUMNS = [
+    { key: "pet", label: "Pet & customer" },
+    { key: "service", label: "Service" },
+    { key: "date", label: "Date & time" },
+    { key: "sitter", label: "Sitter" },
+    { key: "price", label: "Price", ownerOnly: true },
+    { key: "status", label: "Status" },
+    { key: "actions", label: "Actions", className: "ap-th-actions" },
+];
+
+/**
+ * Returns the columns a viewer is allowed to see.
+ * @param {string} role Who is viewing, "owner" or "admin".
+ * @returns {Array<Object>} The visible columns, in display order.
+ */
+export function getAppointmentColumns(role = "owner") {
+    return APPOINTMENT_COLUMNS.filter((column) => role === "owner" || !column.ownerOnly);
+}
+
 /**
  * Renders the appointment table. Clicking a row opens Appointment Details.
  * @param {Array<Object>} appointments The appointments to show (already filtered).
  * @param {string} activeTab The selected tab, used for the empty message.
  * @param {Object} handlers Row action callbacks passed to AppointmentRowActions.
+ * @param {Array<string>} sitters Sitter names for the Assign Sitter dropdown.
+ * @param {string} role Who is viewing, "owner" or "admin"; admins do not see the Price column or the Assign Sitter dropdown.
  * @returns {JSX.Element} The table.
  */
-export default function AppointmentTable({ appointments, activeTab, handlers, sitters }) {
+export default function AppointmentTable({ appointments, activeTab, handlers, sitters, role = "owner" }) {
+    const isOwner = role === "owner";
+    const columns = getAppointmentColumns(role);
     const emptyTitle = activeTab === "all" ? "No appointments" : `No ${activeTab} appointments`;
+
+    /**
+     * Renders one table cell for a column.
+     * @param {Object} column The column being drawn.
+     * @param {Object} a The appointment for this row.
+     * @returns {JSX.Element} The cell.
+     */
+    function renderCell(column, a) {
+        const [dayLine, timeLine] = dateLines(a);
+        switch (column.key) {
+            case "pet":
+                return (
+                    <td key={column.key}>
+                        <div className="ap-pet">
+                            <span className="ap-avatar"><PawIcon /></span>
+                            <span>
+                                <span className="ap-cell-main">{a.pet} · {a.breed}</span>
+                                <span className="ap-cell-sub">{a.customer}</span>
+                            </span>
+                        </div>
+                    </td>
+                );
+            case "service":
+                return <td key={column.key} className="ap-cell-text">{a.service}</td>;
+            case "date":
+                return (
+                    <td key={column.key}>
+                        <span className="ap-cell-main ap-cell-normal">{dayLine}</span>
+                        <span className="ap-cell-sub">{timeLine}</span>
+                    </td>
+                );
+            case "sitter":
+                return (
+                    <td key={column.key} onClick={(event) => event.stopPropagation()}>
+                        {isOwner && a.status === "request" ? (
+                            <SitterSelect appointment={a} sitters={sitters} onChange={handlers.onSitterChange} />
+                        ) : (
+                            <span className={a.sitter ? "ap-cell-text" : "ap-cell-muted"}>{a.sitter ?? "Unassigned"}</span>
+                        )}
+                    </td>
+                );
+            case "price":
+                return (
+                    <td key={column.key} onClick={(event) => event.stopPropagation()}>
+                        {a.status === "request" ? (
+                            <AppointmentPriceField appointment={a} onPriceChange={handlers.onPriceChange} />
+                        ) : (
+                            <span className="ap-cell-text">${Number(a.price ?? Number(a.deposit || 0) + Number(a.balance || 0)).toFixed(2)}</span>
+                        )}
+                    </td>
+                );
+            case "status":
+                return <td key={column.key}><StatusPill status={a.status} /></td>;
+            default:
+                return (
+                    <td key={column.key} className="ap-td-actions">
+                        <AppointmentRowActions appointment={a} {...handlers} />
+                    </td>
+                );
+        }
+    }
 
     return (
         <div className="ap-table-card">
             <table className="ap-table">
                 <thead>
                     <tr>
-                        <th>Pet &amp; customer</th>
-                        <th>Service</th>
-                        <th>Date &amp; time</th>
-                        <th>Sitter</th>
-                        <th>Price</th>
-                        <th>Status</th>
-                        <th className="ap-th-actions">Actions</th>
+                        {columns.map((column) => (
+                            <th key={column.key} className={column.className}>{column.label}</th>
+                        ))}
                     </tr>
                 </thead>
                 <tbody>
                     {appointments.length === 0 && (
                         <tr>
-                            <td colSpan={7} className="ap-empty">
+                            <td colSpan={columns.length} className="ap-empty">
                                 <div className="ap-empty-title">{emptyTitle}</div>
                                 <div className="ap-cell-sub">{activeTab === "cancelled" ? "Cancelled visits will show up here." : "Try a different filter."}</div>
                             </td>
                         </tr>
                     )}
-                    {appointments.map((a) => {
-                        const [dayLine, timeLine] = dateLines(a);
-                        return (
-                            <tr
-                                key={a.id}
-                                className="ap-row"
-                                tabIndex={0}
-                                onClick={() => handlers.onView(a)}
-                                onKeyDown={(e) => e.key === "Enter" && e.target === e.currentTarget && handlers.onView(a)}
-                            >
-                                <td>
-                                    <div className="ap-pet">
-                                        <span className="ap-avatar"><PawIcon /></span>
-                                        <span>
-                                            <span className="ap-cell-main">{a.pet} · {a.breed}</span>
-                                            <span className="ap-cell-sub">{a.customer}</span>
-                                        </span>
-                                    </div>
-                                </td>
-                                <td className="ap-cell-text">{a.service}</td>
-                                <td>
-                                    <span className="ap-cell-main ap-cell-normal">{dayLine}</span>
-                                    <span className="ap-cell-sub">{timeLine}</span>
-                                </td>
-                                <td onClick={(event) => event.stopPropagation()}>
-                                    {a.status === "request" ? (
-                                        <SitterSelect appointment={a} sitters={sitters} onChange={handlers.onSitterChange} />
-                                    ) : (
-                                        <span className={a.sitter ? "ap-cell-text" : "ap-cell-muted"}>{a.sitter ?? "Unassigned"}</span>
-                                    )}
-                                </td>
-                                <td onClick={(event) => event.stopPropagation()}>
-                                    {a.status === "request" ? (
-                                        <AppointmentPriceField appointment={a} onPriceChange={handlers.onPriceChange} />
-                                    ) : (
-                                        <span className="ap-cell-text">${Number(a.price ?? Number(a.deposit || 0) + Number(a.balance || 0)).toFixed(2)}</span>
-                                    )}
-                                </td>
-                                <td><StatusPill status={a.status} /></td>
-                                <td className="ap-td-actions">
-                                    <AppointmentRowActions appointment={a} {...handlers} />
-                                </td>
-                            </tr>
-                        );
-                    })}
+                    {appointments.map((a) => (
+                        <tr
+                            key={a.id}
+                            className="ap-row"
+                            tabIndex={0}
+                            onClick={() => handlers.onView(a)}
+                            onKeyDown={(e) => e.key === "Enter" && e.target === e.currentTarget && handlers.onView(a)}
+                        >
+                            {columns.map((column) => renderCell(column, a))}
+                        </tr>
+                    ))}
                 </tbody>
             </table>
         </div>
