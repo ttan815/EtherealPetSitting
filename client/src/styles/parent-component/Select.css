@@ -1,0 +1,33 @@
+/* Dropdown (Figma "Select / All services") */
+.select {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.select-input {
+  appearance: none;
+  padding: 10px 34px 10px 14px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-ring);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--color-dark-brown);
+  cursor: pointer;
+}
+
+.select-input:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Chevron sits where Figma puts it: 10px after the text, 12px from the right edge */
+.select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}

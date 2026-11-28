@@ -1,0 +1,13 @@
+/* Chips on the left, services dropdown on the right (Figma "Toolbar") */
+.availability-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Figma uses a solid tan border on this page's inactive chips */
+.availability-toolbar .filter-chip:not(.filter-chip-active) {
+  border-color: var(--color-ring);
+}
