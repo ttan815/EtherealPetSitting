@@ -111,11 +111,7 @@ function AvailabilityForm({ slot, slots, options, onClose, onSave, isRequest = f
                 <Field label="End time" error={errors.end}>
                     <input className="av-input" type="time" value={form.end} onChange={(e) => update("end", e.target.value)} />
                 </Field>
-                {form.service && (
-                    <p className="av-price-note av-field-wide">
-                        Price: <strong>${price}</strong> · set automatically in Settings
-                    </p>
-                )}
+                {form.service}
 
                 <fieldset className="av-field av-field-wide av-radio-group">
                     <legend className="av-field-label">Who can book it</legend>

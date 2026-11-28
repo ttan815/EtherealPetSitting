@@ -1,5 +1,5 @@
 // Renders the availability table for the owner's Availability section (DT-323).
-import AvailabilityRowActions from "./AvailabilityRowActions";
+import AvailabilityRowActions from "../../action-button/AvailabilityRowActions";
 import { AVAILABILITY_STATUS_LABELS } from "../../../constants/availability/availability";
 
 /**
