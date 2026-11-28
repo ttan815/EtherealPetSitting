@@ -12,7 +12,8 @@ import "../../../styles/owner-dashboard/calender/Calender.css";
 export default function DayView({
   selectedDate,
   sitterId = "all",
-  refreshKey = 0
+  refreshKey = 0,
+  role = "owner"
 }) {
   const [events, setEvents] = useState([]);
 
@@ -100,6 +101,7 @@ export default function DayView({
           {events.map((event) => (
             <EventBlock
               key={event.id}
+              role={role}
               event={event}
               view="day"
               startHour={CALENDAR_START_HOUR}
@@ -137,3 +139,4 @@ export default function DayView({
     </div>
   );
 }
+

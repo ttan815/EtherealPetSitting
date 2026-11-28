@@ -14,7 +14,8 @@ export default function MonthView({
   setSelectedDate,
   setView,
   sitterId = "all",
-  refreshKey = 0
+  refreshKey = 0,
+  role = "owner"
 }) {
   const [events, setEvents] = useState([]);
 
@@ -118,6 +119,7 @@ export default function MonthView({
                     {visibleEvents.map((event) => (
                       <EventBlock
                         key={event.id}
+                        role={role}
                         event={event}
                         view="month"
                       />

@@ -12,7 +12,8 @@ import "../../../styles/owner-dashboard/calender/Calender.css";
 export default function WeekView({
   selectedDate,
   sitterId = "all",
-  refreshKey = 0
+  refreshKey = 0,
+  role = "owner"
 }) {
   const [events, setEvents] = useState([]);
 
@@ -147,6 +148,7 @@ export default function WeekView({
                 {dayEvents.map((event) => (
                   <EventBlock
                     key={event.id}
+                    role={role}
                     event={event}
                     view="week"
                     startHour={CALENDAR_START_HOUR}

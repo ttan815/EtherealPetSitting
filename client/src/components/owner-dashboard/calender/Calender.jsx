@@ -10,17 +10,19 @@ import MonthView from "./MonthView";
 import "../../../styles/owner-dashboard/calender/Calender.css";
 
 /**
- * Renders the owner calendar page and its selected calendar view.
- * @returns {JSX.Element} Rendered owner calendar page
+ * Renders the calendar page and its selected calendar view, shared by the owner and admin dashboards.
+ * @param {string} role Who is viewing, "owner" or "admin"; admins do not see owner only details.
+ * @param {string} defaultSitterId Sitter selected when the page opens, "all" or a sitter id like "me".
+ * @returns {JSX.Element} Rendered calendar page
  */
-export default function Calender() {
+export default function Calender({ role = "owner", defaultSitterId = "all" }) {
   const [selectedDate, setSelectedDate] = useState(
     new Date()
   );
 
   const [view, setView] = useState("week");
 
-  const [sitterId, setSitterId] = useState("all");
+  const [sitterId, setSitterId] = useState(defaultSitterId);
 
   // Increment this when an appointment is created,
   // updated, or deleted to refresh calendar events.
@@ -51,6 +53,7 @@ export default function Calender() {
               selectedDate={selectedDate}
               sitterId={sitterId}
               refreshKey={refreshKey}
+              role={role}
             />
           )}
 
@@ -59,6 +62,7 @@ export default function Calender() {
               selectedDate={selectedDate}
               sitterId={sitterId}
               refreshKey={refreshKey}
+              role={role}
             />
           )}
 
@@ -69,6 +73,7 @@ export default function Calender() {
               setView={setView}
               sitterId={sitterId}
               refreshKey={refreshKey}
+              role={role}
             />
           )}
 
