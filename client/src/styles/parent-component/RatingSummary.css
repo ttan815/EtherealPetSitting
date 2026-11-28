@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 25px;
+  padding: 24px;
   background: var(--color-cream);
   border: 1px solid rgba(206, 182, 144, 0.55);
   border-radius: 20px;
@@ -31,14 +31,14 @@
 .rating-summary-average {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 52px;
-  line-height: 1.2;
+  font-size: 48px;
+  line-height: normal;
   color: var(--color-dark-brown);
 }
 
 .rating-summary-stars {
   font-size: 18px;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
 }
 
 .rating-summary-count {
@@ -66,13 +66,15 @@
 .rating-summary-bar-label {
   flex-shrink: 0;
   width: 26px;
+  font-weight: 500;
+  color: var(--color-dark-brown);
 }
 
 .rating-summary-track {
   flex: 1;
   height: 8px;
   overflow: hidden;
-  border-radius: var(--radius-pill);
+  border-radius: 4px;
   background: rgba(206, 182, 144, 0.3);
 }
 
@@ -81,7 +83,7 @@
   display: block;
   min-width: 4px;
   height: 100%;
-  border-radius: var(--radius-pill);
+  border-radius: 4px;
   background: var(--color-tan);
 }
 

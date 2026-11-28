@@ -3,7 +3,7 @@ import RatingSummary from "../../parent-component/RatingSummary";
 import { getAverageRating, getReviewStats } from "../../../services/reviews/review-service";
 import { REJECT_REVIEW_HINT } from "../../../constants/reviews/reviews";
 import clockIcon from "../../../assets/icons/clock.svg";
-import infoIcon from "../../../assets/icons/info.svg";
+import infoIcon from "../../../assets/icons/info-medium.svg";
 import "../../../styles/employee-dashboard/AverageRatingCard.css";
 
 /**
