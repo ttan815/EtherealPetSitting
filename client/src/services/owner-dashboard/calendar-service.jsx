@@ -164,3 +164,30 @@ export function getSitters(sitterId = "all") {
   if (sitterId === "all") return CALENDAR_SITTERS;
   return CALENDAR_SITTERS.filter((sitter) => sitter.id === sitterId);
 }
+
+/**
+ * Temporary method that fetches the full appointment for a calendar event, shaped for the Appointment Details popup.
+ * @param {Object} event Calendar event that was clicked
+ * @returns {Object} Appointment details; fields the calendar does not have yet are left empty
+ */
+export function getCalendarAppointment(event) {
+  // TODO: Replace with backend API fetch().
+  // Example: GET /api/appointments/:id
+  const start = new Date(event.start);
+  const end = new Date(event.end);
+  const minutes = Math.max(0, Math.round((end - start) / 60000));
+  const sitter = CALENDAR_SITTERS.find((item) => item.id === event.sitterId);
+
+  const temp = {
+    id: event.id,
+    pet: event.petName,
+    service: event.service,
+    date: event.date,
+    time: `${String(start.getHours()).padStart(2, "0")}:${String(start.getMinutes()).padStart(2, "0")}`,
+    length: minutes >= 60 ? `${Math.round(minutes / 60)} hr` : `${minutes} min`,
+    sitter: sitter ? sitter.name : null,
+    status: event.status === "booked" ? "confirmed" : event.status,
+    tasks: [],
+  };
+  return temp;
+}

@@ -1,7 +1,8 @@
-// Renders the appointment table and the Appointment Details popup for the owner's Appointments section.
-import AppointmentRowActions, { PopupFrame } from "./AppointmentRowActions";
+// Renders the appointment table for the owner's Appointments section.
+// the Appointment Details popup moved to the popup folder (AppointmentDetailsPopup.jsx)
+import AppointmentRowActions from "./AppointmentRowActions";
 import { STATUS_LABELS } from "../../../constants/appointments/appointment";
-import { assignSitter, dateLines, formatDay, formatTime } from "../../../services/owner-dashboard/appointment-service";
+import { dateLines } from "../../../services/owner-dashboard/appointment-service";
 import { useEffect, useState } from "react";
 
 function cleanPrice(value) {
@@ -155,124 +156,5 @@ function AppointmentPriceField({ appointment, onPriceChange }) {
                 }}
             />
         </label>
-    );
-}
-
-function InfoRow({ label, children }) {
-    return (
-        <div className="ap-info-row">
-            <span className="ap-info-label">{label}</span>
-            <span className="ap-info-value">{children}</span>
-        </div>
-    );
-}
-
-/**
- * Renders the Appointment Details popup (owner view, with payment info).
- * @param {Object} appointment The appointment to show.
- * @param {Array<string>} sitters Sitter names for the Sitter dropdown.
- * @param {Function} onClose Closes the popup.
- * @param {Function} onChange Called with the updated appointment when the sitter or a task changes.
- * @param {Object} handlers Accept, decline, complete, reschedule and cancel callbacks.
- * @returns {JSX.Element} The popup.
- */
-export function AppointmentDetails({ appointment: a, sitters, onClose, onChange, handlers }) {
-    const fullDate = new Date(`${a.date}T00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-    const subtitleDay = formatDay(a.date) === "Today" ? `Today, ${formatDay(a.date, false)}` : fullDate;
-    const editable = !["completed", "cancelled"].includes(a.status);
-    const canAssignSitter = a.status === "request";
-
-    function changeSitter(value) {
-        if (!canAssignSitter) return;
-        const sitter = value === "Unassigned" ? null : value;
-        const result = assignSitter(a.id, sitter);
-        if (result.ok) onChange({ ...a, sitter });
-    }
-
-    function toggleTask(index) {
-        onChange({ ...a, tasks: a.tasks.map((t, i) => (i === index ? { ...t, done: !t.done } : t)) });
-    }
-
-    return (
-        <PopupFrame wide label={`${a.pet} appointment details`} onClose={onClose}>
-            <div className="ap-popup-head">
-                <span className="ap-avatar ap-avatar-lg"><PawIcon /></span>
-                <div>
-                    <h2 className="ap-popup-title">{a.pet} · {a.breed}</h2>
-                    <p className="ap-popup-subtitle">{a.service} · {subtitleDay} · {formatTime(a.time)} ({a.length})</p>
-                    <StatusPill status={a.status} />
-                </div>
-            </div>
-
-            <div className="ap-details-grid">
-                <div className="ap-details-col">
-                    <section className="ap-card">
-                        <h3 className="ap-card-title">Visit</h3>
-                        <InfoRow label="Service">{a.service}</InfoRow>
-                        <InfoRow label="Date & time">{fullDate} · {formatTime(a.time)}</InfoRow>
-                        <InfoRow label="Length">{a.length}</InfoRow>
-                        <label className="ap-field">
-                            <span className="ap-field-label">Sitter</span>
-            <select className="ap-input" value={a.sitter ?? "Unassigned"} onChange={(e) => changeSitter(e.target.value)} disabled={!canAssignSitter}>
-                                {sitters.map((s) => <option key={s} value={s}>{s === "You" ? "You (Angelena)" : s}</option>)}
-                            </select>
-                        </label>
-                    </section>
-                    <section className="ap-card">
-                        <h3 className="ap-card-title">Customer</h3>
-                        <InfoRow label="Name">{a.customer}</InfoRow>
-                        <InfoRow label="Phone">{a.phone}</InfoRow>
-                        <InfoRow label="Email">{a.email}</InfoRow>
-                        <InfoRow label="Address">{a.address}</InfoRow>
-                    </section>
-                </div>
-
-                <div className="ap-details-col">
-                    <section className="ap-card">
-                        <h3 className="ap-card-title">Pet care</h3>
-                        {a.allergy && <span className="ap-alert">⚠ {a.allergy}</span>}
-                        <div className="ap-care"><span className="ap-info-label">Medication</span>{a.medication}</div>
-                        <div className="ap-care"><span className="ap-info-label">Diet</span>{a.diet}</div>
-                        <div className="ap-care"><span className="ap-info-label">Care notes</span>{a.notes}</div>
-                    </section>
-                    <section className="ap-card">
-                        <h3 className="ap-card-title">Home access &amp; tasks</h3>
-                        <p className="ap-care">{a.access}</p>
-                        {a.tasks.map((t, i) => (
-                            <label key={t.label} className="ap-task">
-                                <input type="checkbox" checked={t.done} onChange={() => toggleTask(i)} />
-                                {t.label}
-                            </label>
-                        ))}
-                    </section>
-                    <section className="ap-card">
-                        <h3 className="ap-card-title">Payment <span className="ap-owner-tag">Owner</span></h3>
-                        <InfoRow label="Deposit">${a.deposit.toFixed(2)} {a.payment === "deposit_unpaid" ? "not paid" : "paid"}</InfoRow>
-                        <InfoRow label="Balance due">${a.balance.toFixed(2)}</InfoRow>
-                    </section>
-                </div>
-            </div>
-
-            <div className="ap-popup-actions ap-popup-actions-split">
-                {["confirmed", "in_progress"].includes(a.status)
-                    ? <button type="button" className="ap-link ap-link-danger" onClick={() => handlers.onCancel(a)}>Cancel visit</button>
-                    : <span />}
-                <div className="ap-popup-actions">
-                    {a.status === "request" && (
-                        <>
-                            <button type="button" className="ap-btn ap-btn-outline" onClick={() => handlers.onDecline(a)}>Decline</button>
-                            <button type="button" className="ap-btn ap-btn-primary" onClick={() => handlers.onAccept(a)}>Accept</button>
-                        </>
-                    )}
-                    {["confirmed", "in_progress"].includes(a.status) && (
-                        <button type="button" className={`ap-btn ${a.status === "in_progress" ? "ap-btn-outline" : "ap-btn-primary"}`} onClick={() => handlers.onReschedule(a)}>Reschedule</button>
-                    )}
-                    {a.status === "in_progress" && (
-                        <button type="button" className="ap-btn ap-btn-primary" onClick={() => handlers.onComplete(a)}>Mark complete</button>
-                    )}
-                    {!editable && <button type="button" className="ap-btn ap-btn-outline" onClick={onClose}>Close</button>}
-                </div>
-            </div>
-        </PopupFrame>
     );
 }

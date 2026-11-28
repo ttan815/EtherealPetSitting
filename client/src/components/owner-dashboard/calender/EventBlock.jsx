@@ -1,6 +1,6 @@
 import { useState } from "react";
-import AppointmentDetail from
-  "../../customer-dashboard/view-appointment/appointment-detail/AppointmentDetail";
+import AppointmentDetailsPopup from "../../popup/AppointmentDetailsPopup";
+import { getCalendarAppointment } from "../../../services/owner-dashboard/calendar-service";
 
 import "../../../styles/owner-dashboard/calender/Calender.css";
 
@@ -21,11 +21,12 @@ function formatTime(dateTime) {
 
 /**
  * Renders an interactive calendar appointment event block.
- * @param {Object} props Event information and display configuration
+ * @param {Object} props Event information and display configuration; props.role is "owner" or "admin"
  * @returns {JSX.Element|null} Rendered event block, or null without an event
  */
 export default function EventBlock({
   event,
+  role = "owner",
   view = "week",
   startHour = 8,
   hourHeight = 53
@@ -124,20 +125,11 @@ export default function EventBlock({
       </div>
 
       {showDetail && (
-        <div
-          className="event-detail-overlay"
-          onClick={() => setShowDetail(false)}
-        >
-          <div
-            className="event-detail-container"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <AppointmentDetail
-              appointment={event}
-              onClose={() => setShowDetail(false)}
-            />
-          </div>
-        </div>
+        <AppointmentDetailsPopup
+          appointment={getCalendarAppointment(event)}
+          role={role}
+          onClose={() => setShowDetail(false)}
+        />
       )}
     </>
   );

@@ -1,10 +1,12 @@
 // Renders the per-row actions for the owner's Appointments table, plus the Decline Booking and Reschedule popups.
+// PopupFrame moved to the popup folder (PopupFrame.jsx)
 import { useEffect, useRef, useState } from "react";
 import {
     acceptAppointment, cancelAppointment, dateFromToday, declineAppointment, formatDay, formatTime,
     getAvailableTimes, markAppointmentComplete, parseISODate, rescheduleAppointment, toISODate,
 } from "../../../services/owner-dashboard/appointment-service";
 import { WEEKDAYS } from "../../../constants/appointments/appointment";
+import PopupFrame from "../../popup/PopupFrame";
 
 /**
  * Renders the buttons for one appointment row, based on its status.
@@ -86,34 +88,6 @@ export default function AppointmentRowActions({ appointment, onAccept, onDecline
                 </div>
             );
     }
-}
-
-// TODO: reusable <Modal> component not available
-/**
- * Renders a centered popup with a dimmed backdrop; closes on Escape, backdrop click or ×.
- * @param {boolean} wide Uses the wider layout (Reschedule, Appointment Details).
- * @param {string} label Accessible name for the dialog.
- * @param {Function} onClose Called when the popup should close.
- * @param {import("react").ReactNode} children The popup content.
- * @returns {JSX.Element} The popup.
- */
-export function PopupFrame({ wide, label, onClose, children }) {
-    useEffect(() => {
-        function handleKey(e) {
-            if (e.key === "Escape") onClose();
-        }
-        document.addEventListener("keydown", handleKey);
-        return () => document.removeEventListener("keydown", handleKey);
-    }, [onClose]);
-
-    return (
-        <div className="ap-overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-            <div className={`ap-popup ${wide ? "ap-popup-wide" : ""}`} role="dialog" aria-modal="true" aria-label={label}>
-                <button type="button" className="ap-popup-close" aria-label="Close" onClick={onClose}>×</button>
-                {children}
-            </div>
-        </div>
-    );
 }
 
 /**
@@ -294,3 +268,4 @@ export function RescheduleModal({ appointment, onClose, onConfirm }) {
         </PopupFrame>
     );
 }
+

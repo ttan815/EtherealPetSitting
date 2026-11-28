@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import PageHeader from "../../parent-component/PageHeader";
 import AppointmentFilter from "./AppointmentFilter";
-import AppointmentTable, { AppointmentDetails } from "./AppointmentTable";
+import AppointmentTable from "./AppointmentTable";
+import AppointmentDetailsPopup from "../../popup/AppointmentDetailsPopup";
 import {
     acceptAppointment, cancelAppointment, declineAppointment, filterAppointments, getAppointmentCounts,
     assignSitter, getAppointments, getServices, getSitters, markAppointmentComplete, parseISODate, rescheduleAppointment,
@@ -131,7 +132,7 @@ export default function Appointments({ onRequestCountChange }) {
             <AppointmentTable appointments={visible} activeTab={activeTab} handlers={handlers} sitters={sitters} />
 
             {detailsAppointment && (
-                <AppointmentDetails
+                <AppointmentDetailsPopup
                     appointment={detailsAppointment}
                     sitters={sitters}
                     onClose={closeDetails}
@@ -157,3 +158,4 @@ export default function Appointments({ onRequestCountChange }) {
         </section>
     );
 }
+

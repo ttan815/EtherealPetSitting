@@ -1,0 +1,19 @@
+/* shared popup colors so the popup looks the same on any page, not only inside the appointments page */
+.ap-overlay {
+    --ap-ink: #2f1f04;
+    --ap-brown: #705930;
+    --ap-text: #645642;
+    --ap-muted: #7c6741;
+    --ap-line: #e8dcca;
+    --ap-card: #fffdfb;
+    --ap-blush: #f7ecea;
+    --ap-page-bg: #f9efed;
+    --ap-input-bg: #fbf4f2;
+    --ap-input-line: #dcc6ab;
+    --ap-danger: #a2412a;
+    --ap-danger-bg: #f3e6e1;
+    --ap-serif: "Playfair Display", Georgia, serif;
+
+    color: var(--ap-ink);
+    font-family: "Inter", system-ui, sans-serif;
+}
