@@ -1,0 +1,6 @@
+/* Admin My Availability page: toolbar, then the table (Figma "Main") */
+.admin-availability {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

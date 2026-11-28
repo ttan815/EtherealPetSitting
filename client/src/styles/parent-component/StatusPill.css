@@ -26,3 +26,45 @@
 .status-pill-positive {
   background: rgba(112, 89, 48, 0.12);
 }
+
+/* Table pills (Figma "Availability Status Pill"): smaller and bolder */
+.status-pill-wait,
+.status-pill-attention,
+.status-pill-success,
+.status-pill-danger {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-pill-wait {
+  background: var(--color-ring);
+  color: var(--color-dark-brown);
+}
+
+.status-pill-attention {
+  gap: 6px;
+  background: #f6e2b0;
+  color: #6b4600;
+}
+
+.status-pill-attention img {
+  width: 6px;
+  height: 6px;
+}
+
+.status-pill-success {
+  background: #e0e9cf;
+  color: #3d5a1c;
+}
+
+.status-pill-danger {
+  background: #f3d8d2;
+  color: #8a2f22;
+}
+
+/* Plain label, e.g. the service name in a table (Figma "chip / Dog walking") */
+.status-pill-tag {
+  padding: 4px 10px;
+  background: #efe2cd;
+}

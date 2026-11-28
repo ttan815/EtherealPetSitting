@@ -1,7 +1,10 @@
 import { useState } from "react";
 import AvailabilityToolbar from "./AvailabilityToolbar";
+import AvailabilityTable from "./AvailabilityTable";
 import { getAvailability, getAvailabilityOptions } from "../../../services/owner-dashboard/availability-service";
 import { getCachedTempAuthSession } from "../../../services/auth/temp-auth-service";
+import { ADMIN_AVAILABILITY_CHIPS } from "../../../constants/availability/availability";
+import "../../../styles/employee-dashboard/Availability.css";
 
 export default function Availability() {
     // TODO: the backend should return only this admin's slots; the temporary data returns every slot
@@ -10,8 +13,18 @@ export default function Availability() {
     const [activeChip, setActiveChip] = useState("all");
     const [service, setService] = useState("all");
 
+    const chipStatus = ADMIN_AVAILABILITY_CHIPS.find((chip) => chip.key === activeChip)?.status;
+    const visibleSlots = slots.filter((slot) =>
+        (!chipStatus || slot.status === chipStatus) &&
+        (service === "all" || slot.service === service)
+    );
+
+    // TODO: wire up the row buttons in the action tickets:
+    // onEdit, onCancelRequest, onApprove, onDisapprove, onRequestRemoval, onRequestAgain
+    const handlers = {};
+
     return (
-        <div>
+        <div className="admin-availability">
             {/* TODO: header and notice banner go here (DT-376) */}
             <AvailabilityToolbar
                 slots={slots}
@@ -21,8 +34,7 @@ export default function Availability() {
                 onServiceChange={setService}
                 services={services}
             />
-            {/* TODO: availability table goes here, showing slots that match the active chip's status
-                (see ADMIN_AVAILABILITY_CHIPS) and the selected service */}
+            <AvailabilityTable slots={visibleSlots} handlers={handlers} />
         </div>
     );
 }
