@@ -1,0 +1,21 @@
+/* Admin Reviews page body (Figma "Admin — Reviews" > Body):
+   rating card on the left, review list column on the right */
+.admin-reviews-body {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.admin-reviews-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .admin-reviews-body {
+    grid-template-columns: 1fr;
+  }
+}
