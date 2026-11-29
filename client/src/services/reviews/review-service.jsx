@@ -35,6 +35,7 @@ const APPROVED_REVIEWS = [
     { id: "review-jon", rating: 4, petName: "Biscuit", text: "Easy booking and great communication.", customerName: "Jon D.", service: "Dog Walking", approvedAt: () => new Date(Date.now() - 3 * REVIEW_DAY_MS) },
 ];
 let approvedReviews = APPROVED_REVIEWS.map((review) => ({ ...review, approvedAt: review.approvedAt() }));
+let rejectedReviews = [];
 
 /**
  * Fetches the most recently approved reviews, newest first.
@@ -108,13 +109,23 @@ export function approveReview(id) {
 /**
  * Rejects a temporary customer review.
  * @param {string|number} id Review ID.
- * @param {string} reason Reason sent to the customer.
+ * @param {string} reason Optional reason sent to the customer.
  * @returns {boolean} Whether the review was rejected.
  */
-export function rejectReview(id, reason) {
-    if (!reason?.trim() || !pendingReviewIds.includes(id)) {
+export function rejectReview(id, reason = "") {
+    const review = getPendingReviews().find((item) => String(item.id) === String(id));
+    if (!review) {
         return false;
     }
-    pendingReviewIds = pendingReviewIds.filter((reviewId) => reviewId !== id);
+    pendingReviewIds = pendingReviewIds.filter((reviewId) => reviewId !== review.id);
+    rejectedReviews.push({ ...review, reason: reason.trim(), rejectedAt: new Date() });
     return true;
+}
+/**
+ * Fetches temporary rejected reviews, newest first.
+ * @returns {Object[]} Rejected reviews with the reason and rejectedAt date.
+ */
+export function getRejectedReviews() {
+    const temp = [...rejectedReviews].sort((a, b) => b.rejectedAt - a.rejectedAt); // Result from fetch()
+    return temp;
 }
