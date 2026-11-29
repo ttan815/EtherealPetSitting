@@ -1,0 +1,30 @@
+/* Admin-only rows under the rating bars (Figma "Pending Count" and "Reject Note") */
+.average-rating-pending,
+.average-rating-hint {
+  display: flex;
+  margin: 0;
+  font-size: 13px;
+}
+
+.average-rating-pending {
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.average-rating-hint {
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.average-rating-pending img,
+.average-rating-hint img {
+  flex-shrink: 0;
+}
+
+/* Lines the info icon up with the first line of text */
+.average-rating-hint img {
+  margin-top: 2px;
+}

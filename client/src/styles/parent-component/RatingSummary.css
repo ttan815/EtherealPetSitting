@@ -1,0 +1,94 @@
+/* Average rating card (Figma "Admin — Reviews" > Summary, 320px wide) */
+.rating-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: var(--color-cream);
+  border: 1px solid rgba(206, 182, 144, 0.55);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px -8px rgba(47, 31, 4, 0.04);
+  font-family: var(--font-body);
+  color: var(--color-brown);
+}
+
+/* Small label, not a big heading, so override the global h2 font */
+.rating-summary-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-brown);
+}
+
+/* Big average with the stars and review count beside it */
+.rating-summary-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rating-summary-average {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 48px;
+  line-height: normal;
+  color: var(--color-dark-brown);
+}
+
+.rating-summary-stars {
+  font-size: 18px;
+  letter-spacing: 1.8px;
+}
+
+.rating-summary-count {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+/* One row per star level: label, bar, count */
+.rating-summary-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rating-summary-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.rating-summary-bar-label {
+  flex-shrink: 0;
+  width: 26px;
+  font-weight: 500;
+  color: var(--color-dark-brown);
+}
+
+.rating-summary-track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(206, 182, 144, 0.3);
+}
+
+/* Figma shows a small nub even for zero reviews */
+.rating-summary-fill {
+  display: block;
+  min-width: 4px;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-tan);
+}
+
+.rating-summary-bar-count {
+  flex-shrink: 0;
+  min-width: 17px;
+  text-align: right;
+}

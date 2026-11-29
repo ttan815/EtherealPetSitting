@@ -91,6 +91,15 @@ export function getAverageRating() {
 }
 
 /**
+ * Fetches how many approved reviews gave each star rating.
+ * @returns {Object<number, number>} Review count for each star level, keyed 5 to 1.
+ */
+export function getReviewStats() {
+    const temp = { 5: 24, 4: 0, 3: 0, 2: 0, 1: 0 }; // Result from fetch()
+    return temp;
+}
+
+/**
  * Approves a temporary customer review.
  * @param {string|number} id Review ID.
  * @returns {Object|null} The approved review, or null when it was not found.
