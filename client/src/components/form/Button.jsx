@@ -2,7 +2,7 @@
 import "../../styles/form/Button.css";
 
 // Pill-shaped button from Figma.
-// variant: "primary" (filled brown) | "outline" (brown border)
+// variant: "primary" (filled brown) | "outline" (brown border) | "danger" (red border)
 //   | "tan" (filled tan, for dark backgrounds) | "outline-light" (light border, for dark backgrounds)
 // href: when given, renders a link styled as a button
 // Any other props (type, onClick...) go to the <button> or <a>.

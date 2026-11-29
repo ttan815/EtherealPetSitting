@@ -70,3 +70,15 @@ export const ADMIN_AVAILABILITY_CHIPS = [
     { key: "approved", label: AVAILABILITY_STATUS_LABELS.approved, status: "approved", showCount: false },
     { key: "disapproved", label: AVAILABILITY_STATUS_LABELS.disapproved, status: "disapproved", showCount: false },
 ];
+
+/**
+ * Status pill text on the admin My Availability page, where the owner's wording is flipped
+ * (the admin's own request is "Pending approval"; an owner-offered slot "Needs your approval").
+ * @type {Object<string, string>}
+ */
+export const ADMIN_AVAILABILITY_STATUS_LABELS = {
+    pending: "Pending approval",
+    awaiting_admin: "Needs your approval",
+    approved: AVAILABILITY_STATUS_LABELS.approved,
+    disapproved: AVAILABILITY_STATUS_LABELS.disapproved,
+};

@@ -65,3 +65,23 @@
   outline: 2px solid var(--color-brown);
   outline-offset: 2px;
 }
+
+/* Red outline for destructive actions, e.g. "Cancel request", "Disapprove" */
+.button-danger {
+  background: transparent;
+  border: 1px solid #a8402f;
+  color: #a8402f;
+}
+
+.button-danger:hover {
+  background: rgba(168, 64, 47, 0.06);
+}
+
+/* Compact size for buttons inside table rows */
+.button-small {
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: normal;
+  white-space: nowrap;
+  box-shadow: none;
+}

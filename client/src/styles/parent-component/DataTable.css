@@ -1,0 +1,41 @@
+/* Table in a card (Figma "Availability Table") */
+.data-table-card {
+  padding: 8px 24px;
+  overflow-x: auto;
+  background: var(--color-cream);
+  border: 1px solid var(--color-ring);
+  border-radius: 20px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  color: var(--color-dark-brown);
+}
+
+.data-table th,
+.data-table td {
+  padding: 14px 8px 14px 0;
+  border-bottom: 1px solid var(--color-ring);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+  padding-right: 0;
+}
+
+.data-table th {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--color-brown);
+  white-space: nowrap;
+}
+
+.data-table-empty {
+  font-size: 14px;
+  color: var(--color-brown);
+}

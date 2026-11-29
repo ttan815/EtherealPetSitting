@@ -56,7 +56,7 @@ let availabilitySlots = [
   { id: 1, admin: "Jamie Rivera", service: "Dog Walking", date: "2026-11-16", start: "08:00", end: "12:00", price: 25, customer: null, status: "pending" },
   { id: 2, admin: "Priya Shah", service: "Overnight Stay", date: "2026-11-18", start: "18:00", end: "23:00", price: 85, customer: null, status: "pending" },
   { id: 3, admin: "Marcus Lee", service: "Drop-in Care", date: "2026-11-17", start: "12:00", end: "15:00", price: 30, customer: { id: 3, name: "Lisa W." }, status: "pending" },
-  { id: 4, admin: "Jamie Rivera", service: "Pet Sitting", date: "2026-11-19", start: "09:00", end: "13:00", price: 60, customer: null, status: "awaiting_admin" },
+  { id: 4, admin: "Jamie Rivera", service: "Pet Sitting", date: "2026-11-19", start: "09:00", end: "13:00", price: 60, customer: null, status: "awaiting_admin", ownerChange: "new" },
   { id: 5, admin: "Priya Shah", service: "Dog Walking", date: "2026-11-16", start: "13:00", end: "17:00", price: 25, customer: null, status: "approved" },
   { id: 6, admin: "Marcus Lee", service: "Overnight Stay", date: "2026-11-21", start: "18:00", end: "22:00", price: 85, customer: { id: 1, name: "Maria G." }, status: "approved" },
   { id: 7, admin: "Jamie Rivera", service: "Drop-in Care", date: "2026-11-20", start: "10:00", end: "12:00", price: 30, customer: null, status: "approved" },
@@ -128,7 +128,7 @@ export function getAvailability(filters = {}) {
  * @returns {Object} A copy of the created slot, including its ID and status.
  */
 export function addAvailability(data) {
-  const slot = { ...data, id: Date.now(), status: "awaiting_admin" };
+  const slot = { ...data, id: Date.now(), status: "awaiting_admin", ownerChange: "new" };
   availabilitySlots = [slot, ...availabilitySlots];
   return { ...slot };
 }
@@ -213,7 +213,7 @@ export function updateAvailability(id, data) {
   if (index < 0) {
     return null;
   }
-  const updated = { ...availabilitySlots[index], ...data, id, status: "awaiting_admin" };
+  const updated = { ...availabilitySlots[index], ...data, id, status: "awaiting_admin", ownerChange: "updated" };
   delete updated.reason;
   availabilitySlots[index] = updated;
   return { ...updated, customer: updated.customer ? { ...updated.customer } : null };
