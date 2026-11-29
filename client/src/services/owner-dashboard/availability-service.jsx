@@ -134,6 +134,22 @@ export function addAvailability(data) {
 }
 
 /**
+ * Stores an admin's availability request for owner review.
+ * @param {Object} data Validated availability values from the request form.
+ * @returns {Object} A copy of the saved request, including its ID and pending status.
+ */
+export function requestAvailability(data) {
+  const request = {
+    ...data,
+    id: crypto.randomUUID(),
+    status: "pending",
+  };
+
+  availabilitySlots = [request, ...availabilitySlots];
+  return { ...request };
+}
+
+/**
  * Assigns a temporary customer and pet to an availability slot.
  * @param {number|string} id Availability slot ID.
  * @param {number|string} customerId Customer ID.
