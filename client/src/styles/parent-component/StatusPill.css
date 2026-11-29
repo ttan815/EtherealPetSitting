@@ -1,0 +1,28 @@
+/* Status chip (Figma "Chip / Waiting for approval", "Chip / Approved") */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--color-brown);
+  white-space: nowrap;
+}
+
+.status-pill img {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+}
+
+.status-pill-neutral {
+  background: rgba(164, 140, 101, 0.25);
+}
+
+.status-pill-positive {
+  background: rgba(112, 89, 48, 0.12);
+}

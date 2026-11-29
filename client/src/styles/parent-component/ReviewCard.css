@@ -1,0 +1,102 @@
+/* Review card (Figma "Review / Pending", "Review / Approved", "Review / Rejected") */
+.review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--color-cream);
+  border: 1px solid rgba(206, 182, 144, 0.55);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px -8px rgba(47, 31, 4, 0.04);
+  font-family: var(--font-body);
+}
+
+.review-item-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-item-stars {
+  font-size: 16px;
+  letter-spacing: 1.6px;
+}
+
+.review-item-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-dark-brown);
+}
+
+.review-item-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-item-reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.review-item-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-item-name,
+.review-item-meta {
+  margin: 0;
+  line-height: normal;
+}
+
+.review-item-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-dark-brown);
+}
+
+.review-item-meta {
+  font-size: 13px;
+  color: var(--color-brown);
+}
+
+.review-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Reason shown on rejected reviews */
+.review-item-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  background: var(--color-blush);
+  border-radius: 12px;
+}
+
+.review-item-reason-title,
+.review-item-reason-text {
+  margin: 0;
+  line-height: normal;
+}
+
+.review-item-reason-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-brown);
+}
+
+.review-item-reason-text {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--color-dark-brown);
+}
