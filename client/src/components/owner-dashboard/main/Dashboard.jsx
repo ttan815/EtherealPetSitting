@@ -15,6 +15,8 @@ import { getOwnerOverviewMetrics } from "../../../services/owner-dashboard/dashb
 import "../../../styles/owner-dashboard/Dashboard.css";
 import NewAppointmentButton from "../../action-button/NewAppointmentButton";
 import { useNewAppointment } from "../../../context/NewAppointmentContext";
+import clipBoard from "../../../assets/owner-dashboard/stat-clipboard.svg";
+import pawIcon from "../../../assets/owner-dashboard/schedule-paw.svg";
 
 /**
  * Renders the owner overview, schedule, and pending dashboard actions.
@@ -22,18 +24,55 @@ import { useNewAppointment } from "../../../context/NewAppointmentContext";
  * @param {Function} props.onNavigate Navigates to an owner dashboard section.
  * @returns {JSX.Element} The owner dashboard overview.
  */
-export default function Dashboard({ onNavigate }) {
+export default function Dashboard({ onNavigate, role = "owner" }) {
     const { visits, markAppointmentComplete } = useNewAppointment();
     const [requests, setRequests] = useState(getInitialBookingRequests);
     const [decliningRequest, setDecliningRequest] = useState(null); // request shown in the Decline popup\
     const [requestActionError, setRequestActionError] = useState("");
     const metrics = getOwnerOverviewMetrics();
+    const EMPLOYEE_OVERVIEW_CARDS = [
+    // Use the same card structure expected by OverviewCard
+    {
+        key: "todayVisits",
+        title: "Today's visits",
+        icon: pawIcon,
+    },
+    {
+        key: "pendingRequests",
+        title: "Pending requests",
+        icon: clipBoard,
+    },
+    {
+        key: "activeCustomers",
+        title: "Active customers",
+        icon: pawIcon,
+    },
+    {
+        key: "availabilityRequests",
+        title: "Availability requests",
+        icon: clipBoard,
+    },
+];
+    const overviewCards = role === "employee"
+    ? EMPLOYEE_OVERVIEW_CARDS 
+    : OWNER_OVERVIEW_CARDS;
     const overviewValues = {
         todayVisits: {
             number: metrics.completedVisits + metrics.upcomingVisits,
             subtitle: `${metrics.completedVisits} complete - ${metrics.upcomingVisits} upcoming`,
         },
-        pendingRequests: { number: metrics.pendingRequests },
+        pendingRequests: {
+            number: metrics.pendingRequests,
+            subtitle: "Waiting for your reply",
+        },
+        activeCustomers: {
+            number: 0,
+            subtitle: "Customers this month",
+        },
+        availabilityRequests: {
+            number: 0,
+            subtitle: "Awaiting your review",
+        },
         weeklyEarnings: {
             number: `$${metrics.weeklyEarnings}`,
             subtitle: `${metrics.weeklyEarningsChange}% vs last week`,
@@ -60,16 +99,16 @@ export default function Dashboard({ onNavigate }) {
     return (
         <section>
             <PageHeader
-                title="Welcome, Owner"
+                title={`Welcome, ${role === "employee" ? "Employee" : "Owner"}`}
                 subtitle={`${formattedDate} —  here's today at a glance`}
                 actionButton={<NewAppointmentButton />}
             />
             <OverviewHeader>
-                {OWNER_OVERVIEW_CARDS.map(({ key, ...card }) => (
+                {overviewCards.map(({ key, ...card }) => (
                     <OverviewCard
                         key={key}
                         {...card}
-                        {...overviewValues[key]}
+                        {...(overviewValues[key])}
                     />
                 ))}
             </OverviewHeader>
@@ -103,8 +142,10 @@ export default function Dashboard({ onNavigate }) {
                     />
                 </div>
                 {requestActionError && <p role="alert">{requestActionError}</p>}
-
-                <RevenuePanel onNavigate={onNavigate} />
+                
+                {role === "owner" && (
+                    <RevenuePanel onNavigate={onNavigate} />
+                    )}
                 <ReviewsToApprove />
             </div>
 
