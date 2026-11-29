@@ -24,6 +24,8 @@ function EmployeeDashboard() {
     const location = useLocation();
     const navigate = useNavigate();
     const { logout } = useAuth();
+    // Replace currentAdmin with populated user.
+    const currentAdmin = "Tony Tan";
     const [activeSection, setActiveSection] = useState(() =>
         location.state?.section === "appointments" ? "appointments" : "dashboard"
     );
@@ -54,7 +56,7 @@ function EmployeeDashboard() {
             case "reviews":
                 return <Reviews />
             case "availability":
-                return <Availability />;
+                return <Availability currentAdmin={currentAdmin} />;
             case "notifications":
                 return <NotificationsPage onBack={() => setActiveSection(previousSection)} />;
             case "customers_and_pets":

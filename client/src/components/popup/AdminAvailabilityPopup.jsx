@@ -45,13 +45,29 @@ function normalizeCustomerPets(customer) {
     return Array.isArray(customer?.pets) ? customer.pets : [];
 }
 
-function AvailabilityForm({ slot, slots, options, onClose, onSave, isRequest = false }) {
+function AvailabilityForm({
+    slot, slots, options, onClose, onSave, isRequest = false, currentAdmin,
+}) {
     const isEdit = Boolean(slot);
-    const [form, setForm] = useState(() =>
-        isEdit
-            ? { ...AVAILABILITY_EMPTY_FORM, ...slot, booking: slot.customer ? "customer" : "open", customerId: slot.customer ? String(slot.customer.id) : "", petId: slot.customer?.pet ? String(slot.customer.pet.id) : "" }
-            : { ...AVAILABILITY_EMPTY_FORM, admin: isRequest ? options.currentAdmin ?? "" : "", booking: "open" }
-    );
+
+    const [form, setForm] = useState(() => {
+        if (isEdit) {
+            return {
+                ...AVAILABILITY_EMPTY_FORM,
+                ...slot,
+                booking: slot.customer ? "customer" : "open",
+                customerId: slot.customer ? String(slot.customer.id) : "",
+                petId: slot.customer?.pet ? String(slot.customer.pet.id) : "",
+            };
+        }
+
+        return {
+            ...AVAILABILITY_EMPTY_FORM,
+            admin: isRequest ? (currentAdmin ?? options.currentAdmin ?? "") : "",
+            booking: "open",
+        };
+    });
+
     const [errors, setErrors] = useState({});
 
     const selectedCustomer = (options.customers ?? []).find((c) => String(c.id) === form.customerId) ?? null;
@@ -85,17 +101,31 @@ function AvailabilityForm({ slot, slots, options, onClose, onSave, isRequest = f
     return (
         <PopupShell
             icon={<CalendarIcon />}
-            title={isEdit ? "Edit Availability" : "Add Availability"}
-            subtitle={isEdit ? "Changes go back to the admin to confirm." : "Add a time customers can book. The admin will be notified."}
+            title={isRequest ? "Request availability" : isEdit ? "Edit Availability" : "Add Availability"}
+            subtitle={
+                isRequest
+                    ? "Send a time to the owner for review."
+                    : isEdit
+                        ? "Changes go back to the admin to confirm."
+                        : "Add a time customers can book. The admin will be notified."
+            }
             onClose={onClose}
         >
             <form className="av-form" onSubmit={handleSubmit} noValidate>
-                <Field label="Admin" error={errors.admin}>
-                    <select className="av-input" value={form.admin} onChange={(e) => update("admin", e.target.value)}>
-                        <option value="">Choose an admin</option>
-                        {options.admins.map((name) => <option key={name} value={name}>{name}</option>)}
-                    </select>
-                </Field>
+                {!isRequest && (
+                    <Field label="Admin" error={errors.admin}>
+                        <select
+                            className="av-input"
+                            value={form.admin}
+                            onChange={(e) => update("admin", e.target.value)}
+                        >
+                            <option value="">Choose an admin</option>
+                            {options.admins.map((name) => (
+                                <option key={name} value={name}>{name}</option>
+                            ))}
+                        </select>
+                    </Field>
+                )}
                 <Field label="Service" error={errors.service}>
                     <select className="av-input" value={form.service} onChange={(e) => update("service", e.target.value)}>
                         <option value="">Choose a service</option>
@@ -148,9 +178,9 @@ function AvailabilityForm({ slot, slots, options, onClose, onSave, isRequest = f
                 <div className="av-popup-actions av-field-wide">
                     <button type="button" className="av-btn av-btn-outline" onClick={onClose}>Cancel</button>
                     <button type="submit" className="av-btn av-btn-primary">{isRequest ? "Send request" : isEdit ? "Save changes" : "Add availability"}</button>
-                </div>
-            </form>
-        </PopupShell>
+                </div >
+            </form >
+        </PopupShell >
     );
 }
 
@@ -303,6 +333,7 @@ function DisapproveRequest({ slot, onClose, onDisapprove }) {
  * @param {Object|null} slot The slot the popup acts on; null when adding.
  * @param {Array<Object>} slots All slots, used for overlap validation.
  * @param {Object} options Admin, service and customer lists for the form.
+ * @param {string} currentAdmin The current Admin
  * @param {Function} onClose Closes the popup without changes.
  * @param {Function} onSave Called with form data when Add/Edit is saved.
  * @param {Function} onAssign Called with the chosen customer and pet.
@@ -310,7 +341,10 @@ function DisapproveRequest({ slot, onClose, onDisapprove }) {
  * @param {Function} onDisapprove Called with the reason when disapproval is confirmed.
  * @returns {JSX.Element|null} The open popup, or nothing.
  */
-export default function AvailabilityPopup({ mode, slot, slots, options, onClose, onSave, onAssign, onRemove, onDisapprove }) {
+export default function AvailabilityPopup({
+    mode, slot, slots, options, currentAdmin,
+    onClose, onSave, onAssign, onRemove, onDisapprove,
+}) {
     // Close on Escape
     useEffect(() => {
         function handleKey(e) {
@@ -323,7 +357,18 @@ export default function AvailabilityPopup({ mode, slot, slots, options, onClose,
     switch (mode) {
         case "add":
         case "edit":
-            return <AvailabilityForm slot={mode === "edit" ? slot : null} slots={slots} options={options} onClose={onClose} onSave={onSave} />;
+        case "request":
+            return (
+                <AvailabilityForm
+                    slot={mode === "edit" ? slot : null}
+                    slots={slots}
+                    options={options}
+                    isRequest={mode === "request"}
+                    currentAdmin={currentAdmin}
+                    onClose={onClose}
+                    onSave={onSave}
+                />
+            );
         case "assign":
             return <AssignCustomer slot={slot} options={options} onClose={onClose} onAssign={onAssign} />;
         case "remove":

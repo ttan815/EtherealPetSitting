@@ -3,6 +3,7 @@
 // Only approved times appear on the booking page.
 import { useCallback, useEffect, useState } from "react";
 import PageHeader from "../../parent-component/PageHeader";
+import Toast from "../../parent-component/Toast";
 import OverviewHeader from "../../parent-component/OverviewHeader";
 import OverviewCard from "../../parent-component/OverviewCard";
 import AvailabilityFilter, { filterAvailability } from "./AvailabilityFilter";
@@ -87,7 +88,7 @@ export default function Availability() {
     }
 
     function handleAssign(customer, pet) {
-     const result = assignCustomer(popup.slot.id, customer.id, pet.id);
+        const result = assignCustomer(popup.slot.id, customer.id, pet.id);
         if (!result.ok) return;
         replaceSlot({ id: popup.slot.id, customer: { id: customer.id, name: customer.name, pet: { id: pet.id, name: pet.name } } });
         setToast("Customer assigned · admin notified");
@@ -167,13 +168,7 @@ export default function Availability() {
                 />
             )}
 
-            {/* TODO: reusable <Toast> component not available */}
-            {toast && (
-                <div className="av-toast" role="status">
-                    <span className="av-toast-check" aria-hidden="true">✓</span>
-                    {toast}
-                </div>
-            )}
+            <Toast message={toast} />
         </section>
     );
 }
