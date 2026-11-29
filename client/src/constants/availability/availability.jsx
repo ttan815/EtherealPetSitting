@@ -57,3 +57,16 @@ export const AVAILABILITY_ICON_PROPS = {
     strokeLinecap: "round",
     strokeLinejoin: "round",
 };
+
+/**
+ * Filter chips shown on the admin My Availability page. Chips with showCount show "(N)".
+ * Pending = the admin's own requests waiting on the owner; From owner = slots the owner offered the admin.
+ * @type {Array<{key: string, label: string, status: string|null, showCount: boolean}>}
+ */
+export const ADMIN_AVAILABILITY_CHIPS = [
+    { key: "all", label: "All", status: null, showCount: false },
+    { key: "pending", label: "Pending", status: "pending", showCount: true },
+    { key: "from-owner", label: "From owner", status: "awaiting_admin", showCount: true },
+    { key: "approved", label: AVAILABILITY_STATUS_LABELS.approved, status: "approved", showCount: false },
+    { key: "disapproved", label: AVAILABILITY_STATUS_LABELS.disapproved, status: "disapproved", showCount: false },
+];

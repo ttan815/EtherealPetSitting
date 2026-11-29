@@ -8,9 +8,14 @@ import {
     requestAvailability,
 } from "../../../services/owner-dashboard/availability-service";
 import "../../../styles/owner-dashboard/availability/Availability.css";
+import AvailabilityToolbar from "./AvailabilityToolbar";
+import { getCachedTempAuthSession } from "../../../services/auth/temp-auth-service";
 
 export default function Availability({ currentAdmin = "" }) {
-    const [slots, setSlots] = useState(() => getAvailability({ chip: "all" }));
+    const [slots] = useState(() => getAvailability({ role: "admin", adminId: getCachedTempAuthSession()?.email }));
+    const [{ services }] = useState(getAvailabilityOptions);
+    const [activeChip, setActiveChip] = useState("all");
+    const [service, setService] = useState("all");
     const [options] = useState(getAvailabilityOptions);
     const [requestOpen, setRequestOpen] = useState(false);
     const [toast, setToast] = useState("");
@@ -33,6 +38,8 @@ export default function Availability({ currentAdmin = "" }) {
 
     return (
         <section className="av-page">
+            
+
             <PageHeader
                 title="My Availability"
                 actionButton={
@@ -46,6 +53,15 @@ export default function Availability({ currentAdmin = "" }) {
                         Request availability
                     </Button>
                 }
+            />
+
+            <AvailabilityToolbar
+                slots={slots}
+                activeChip={activeChip}
+                onChipChange={setActiveChip}
+                service={service}
+                onServiceChange={setService}
+                services={services}
             />
 
             {mySlots.length === 0 ? (
