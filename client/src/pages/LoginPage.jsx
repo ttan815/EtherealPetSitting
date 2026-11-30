@@ -36,8 +36,17 @@ function LoginPage() {
         setError(result.data?.Message ?? "Invalid email or password.")
         return;
       }
-      const redirect = new URLSearchParams(location.search).get("redirect")
-      navigate(redirect?.startsWith("/") ? redirect : "/customer-dashboard")
+      const destination = result.data?.redirect;
+      const allowedDestinations = ["/customer-dashboard", "/employee-dashboard", "/owner-dashboard"];
+      if (!allowedDestinations.includes(destination)) {
+        setError("Your account role could not be verified. Please contact support.");
+        return;
+      }
+
+      // Honor booking redirects for customers, but send staff to their role dashboard.
+      const redirect = new URLSearchParams(location.search).get("redirect");
+      const safeRedirect = redirect?.startsWith("/") && !redirect.startsWith("//");
+      navigate(destination === "/customer-dashboard" && safeRedirect ? redirect : destination);
     }
     catch {
       setError(NETWORK_ERROR_MESSAGE)

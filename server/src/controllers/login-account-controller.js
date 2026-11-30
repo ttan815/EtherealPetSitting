@@ -34,7 +34,15 @@ async function loginAccount(req = null, res = null, isCreateAccount = false, ema
                     return res.status(401).send({ Message: "Failed to Create Session." })
                 }
                 else {
-                    return res.status(200).send({ Message: "Login Successful." })
+                    const roleDestinations = {
+                        [SUPER_ADMIN_ROLE]: "/owner-dashboard",
+                        [ADMIN_ROLE]: "/employee-dashboard",
+                        [CUSTOMER_ROLE]: "/customer-dashboard",
+                    };
+                    return res.status(200).send({
+                        Message: "Login Successful.",
+                        redirect: roleDestinations[account.role] ?? null,
+                    })
                 }
             })
         })

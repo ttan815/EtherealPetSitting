@@ -44,7 +44,8 @@ export function AuthProvider({ children }) {
     async function login(credentials) {
         const result = await loginAccount(credentials)
         if (result.ok) {
-            await refreshSession()
+            const sessionUser = await refreshSession()
+            return { ...result, user: sessionUser }
         }
         return result
     }
