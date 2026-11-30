@@ -2,14 +2,14 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
-import ViewAppointmentSection from "../components/customer-dashboard/view-appointment/ViewAppointmentSection";
-import ManagePet from "../components/customer-dashboard/manage-pet/ManagePet";
+import Appointment from "../components/customer-dashboard/Appointment";
+import Pets from "../components/customer-dashboard/Pets";
 import "../styles/customer-dashboard/CustomerDashboard.css";
 import SidebarProfile from "../components/parent-component/SidebarProfile";
 import CustomerSidebarNav from "../components/customer-dashboard/CustomerSidebarNav";
-import AdditionalTask from "../components/customer-dashboard/additional-task/AddtionalTask"
-import Dashboard from "../components/customer-dashboard/main/Dashboard";
-import ManagePersonalInfo from "../components/customer-dashboard/manage-personal-info/ManagePersonalInfo";
+import Tasks from "../components/customer-dashboard/Tasks";
+import Main from "../components/customer-dashboard/Main";
+import Profile from "../components/customer-dashboard/Profile";
 import NotificationsPage from "../components/parent-component/notifications/NotificationsPage";
 import { NotificationsProvider } from "../components/parent-component/notifications/NotificationsContext";
 import { CUSTOMER_SECTION_TITLES } from "../constants/customer/customer-dashboard";
@@ -50,23 +50,23 @@ function CustomerDashboard() {
     function renderSection() {
         switch (activeSection) {
             case "dashboard":
-                return <Dashboard onNavigateSection={handleSelectSection} dashboardData={dashboardData} />;
+                return <Main onNavigateSection={handleSelectSection} dashboardData={dashboardData} />;
             case "appointments":
                 return (
-                    <ViewAppointmentSection
+                    <Appointment
                         initialView={location.state?.view === "appointment-detail" ? "appointment-detail" : "main"}
                         initialAppointmentId={location.state?.appointmentId ?? ""}
                     />
                 );
             case "pets":
-                return <ManagePet />;
+                return <Pets />;
             case "profile":
-                return <ManagePersonalInfo />;
+                return <Profile />;
             case "book":
                 navigate("/book-appointment");
                 break;
             case "tasks":
-                return <AdditionalTask/>
+                return <Tasks />
             case "review":
                 navigate("/reviews");
                 break;

@@ -5,12 +5,8 @@
 
 // useState Logic
 import { useState } from "react"
-// link lets the add a pet button change pages without reloading the site
-import { Link } from "react-router";
 // one card for each pet
 import PetCard from "./PetCard";
-// bell icon for notifications
-import bellIcon from "../../../assets/icons/bell.svg";
 // styles for this page
 import "../../../styles/customer-dashboard/manage-pet/ManagePetPage.css";
 // Add Pet
@@ -18,11 +14,19 @@ import AddPet from "./AddPet"
 // Edit Pet
 import EditPet from "./EditPet"
 // Add Page Header
-import PageHeader from "../../parent-component/PageHeader";
+import PageHeader from "../PageHeader";
 import { getCustomerPets } from "../../../services/customer-dashboard/pet-service";
 
 
-function MainContent( {pets, petCountLabel, setCurrentView} ) {
+/**
+ * Renders the customer's pet cards and the add-pet action.
+ * @param {Object} props Pet data, count label, and view callback.
+ * @param {Array<Object>} props.pets Pet records to display.
+ * @param {string} props.petCountLabel Display label for the pet count.
+ * @param {Function} props.setCurrentView Opens the add-pet view.
+ * @returns {JSX.Element} The pet-list content.
+ */
+function MainContent({ pets, petCountLabel, setCurrentView }) {
   return (
     <section className="manage-pet-page" aria-labelledby="manage-pet-title">
       {/* top of the page with the title on the left and the buttons on the right */}
@@ -73,8 +77,6 @@ function MainContent( {pets, petCountLabel, setCurrentView} ) {
  * @returns {JSX.Element} The saved-pet management page.
  */
 function ManagePet({ pets = getCustomerPets() }) {
-  // shows 1 pet or 2 pets in the badge
-  const petCountLabel = `${pets.length} ${pets.length === 1 ? "pet" : "pets"}`;
   // Initialize Views Content
   const [currentView, setCurrentView] = useState("main");
   const [petList, setPetList] = useState(pets);

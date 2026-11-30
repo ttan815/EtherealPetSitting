@@ -1,6 +1,6 @@
 import "../../../styles/customer-dashboard/Dashboard.css";
 import { useNavigate } from "react-router";
-import PageHeader from "../../parent-component/PageHeader";
+import PageHeader from "../PageHeader";
 import {
   APPOINTMENT_DATE_LOCALE,
   APPOINTMENT_DAY_FORMAT_OPTIONS,
@@ -116,6 +116,7 @@ function PetCard({ name, detail }) {
  * @param {Object} props Dashboard data and navigation callback.
  * @param {Function} props.onNavigateSection Navigates to a customer dashboard section.
  * @param {Object} props.dashboardData Customer, pet, appointment, and activity data.
+ * @param {string} [props.role="customer"] Role viewing the dashboard overview.
  * @returns {JSX.Element} The customer dashboard overview.
  */
 export default function Dashboard({ onNavigateSection, dashboardData }) {

@@ -6,10 +6,20 @@ import UpcomingVisitButton from "./UpcomingVisitButton";
 import AppointmentTable from "./AppointmentTable"
 import AppointmentDetail from "./appointment-detail/AppointmentDetail";
 import RescheduleAppointment from "./reschedule-appointment/RescheduleAppointment";
-import PageHeader from "../../parent-component/PageHeader";
+import PageHeader from "../PageHeader";
 import { useNavigate } from "react-router";
 import { getAppointmentById } from "../../../services/owner-dashboard/appointment-service";
 
+/**
+ * Renders the customer's appointment list and its upcoming/past filters.
+ * @param {Object} props List state and view-transition callbacks.
+ * @param {string} props.activeFilter The currently selected appointment filter.
+ * @param {Function} props.setActiveFilter Updates the selected filter.
+ * @param {Function} props.setCurrentView Changes the active appointment view.
+ * @param {Function} props.setAppointmentId Selects an appointment.
+ * @param {Function} props.onReschedule Opens the reschedule flow.
+ * @returns {JSX.Element} The filtered appointment list.
+ */
 function MainContent({ activeFilter, setActiveFilter, setCurrentView, setAppointmentId, onReschedule }) {
     const [appointments, setAppointments] = useState([]);
     const navigate = useNavigate();
@@ -49,6 +59,15 @@ function MainContent({ activeFilter, setActiveFilter, setCurrentView, setAppoint
     );
 }
 
+/**
+ * Renders the selected appointment's detail view.
+ * @param {Object} props Detail data and navigation callbacks.
+ * @param {Function} props.setCurrentView Changes the active appointment view.
+ * @param {string} props.appointmentId ID of the selected appointment.
+ * @param {Object} props.appointment Selected appointment details.
+ * @param {Function} props.onReschedule Opens the reschedule flow.
+ * @returns {JSX.Element} The appointment detail section.
+ */
 function Detail({ setCurrentView, appointmentId, appointment, onReschedule }) {
     return (
         <AppointmentDetail
