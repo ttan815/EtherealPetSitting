@@ -1,6 +1,7 @@
 // Provides shared auth context state to the React application.
-import { createContext, useContext, useSyncExternalStore } from 'react'
-import { getCachedTempAuthSession, getTempAuthSession, loginWithTempAccount, logoutTempAccount, subscribeToTempAuth } from "../services/auth/temp-auth-service";
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { getCurrentSession, loginAccount } from "../services/auth/auth-service";
+import { LOGIN_SESSION_URL } from "../constants/shared/api";
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext()
 /**
@@ -9,21 +10,56 @@ export const AuthContext = createContext()
  * @returns {JSX.Element} The authentication context provider.
  */
 export function AuthProvider({ children }) {
-    const user = useSyncExternalStore(subscribeToTempAuth, getCachedTempAuthSession, () => null)
-    const loading = false
-    function loginTempAccount(credentials) {
-        const result = loginWithTempAccount(credentials)
+    const [user, setUser] = useState(null)
+    const [loading, setLoading] = useState(true)
+
+    const refreshSession = useCallback(async () => {
+        try {
+            const sessionUser = await getCurrentSession()
+            setUser(sessionUser)
+            return Boolean(sessionUser)
+        } catch {
+            setUser(null)
+            return false
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    useEffect(() => {
+        let active = true
+        getCurrentSession()
+            .then((sessionUser) => {
+                if (active) setUser(sessionUser)
+            })
+            .catch(() => {
+                if (active) setUser(null)
+            })
+            .finally(() => {
+                if (active) setLoading(false)
+            })
+        return () => { active = false }
+    }, [refreshSession])
+
+    async function login(credentials) {
+        const result = await loginAccount(credentials)
+        if (result.ok) {
+            await refreshSession()
+        }
         return result
     }
-    function refreshSession() {
-        const savedUser = getTempAuthSession()
-        return Boolean(savedUser)
-    }
-    function logout() {
-        logoutTempAccount()
+
+    async function logout() {
+        // Logout endpoint is added alongside the cookie-backed session flow.
+        const result = await fetch(`${LOGIN_SESSION_URL}/logout`, {
+            method: "POST",
+            credentials: "include",
+        })
+        if (result.ok) setUser(null)
+        return result.ok
     }
     return (
-        <AuthContext.Provider value={{ user, refreshSession, loginTempAccount, logout, loading }}>
+        <AuthContext.Provider value={{ user, refreshSession, login, logout, loading }}>
             {children}
         </AuthContext.Provider>
     )

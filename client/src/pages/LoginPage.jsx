@@ -7,35 +7,44 @@ import mailIcon from "../assets/icons/mail.svg";
 import { useLocation, useNavigate } from "react-router";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import FieldMessage from "../components/form/FieldMessage";
+import { NETWORK_ERROR_MESSAGE } from "../constants/shared/api";
 import "../styles/login/LoginPage.css";
 
-// Visitor log in screen. UI only: nothing is sent to the server yet.
+// Visitor log in screen.
 /**
  * Renders the customer login form and supporting authentication layout.
  * @returns {JSX.Element} The login page.
  */
 function LoginPage() {
-  // Stop the browser from reloading the page until login is wired up
   const navigate = useNavigate()
   const location = useLocation()
-  const { loginTempAccount } = useAuth()
-  function handleSubmit(event) {
+  const { login } = useAuth()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [rememberMe, setRememberMe] = useState(false)
+  const [error, setError] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleSubmit(event) {
     event.preventDefault();
+    setError("")
+    setIsSubmitting(true)
     try {
-      const result = loginTempAccount({ email, password });
+      const result = await login({ email, password, rememberMe });
       if (!result.ok) {
-        console.error("Login failed:", result.status)
+        setError(result.data?.Message ?? "Invalid email or password.")
         return;
       }
       const redirect = new URLSearchParams(location.search).get("redirect")
-      navigate(redirect?.startsWith("/") ? redirect : result.route)
+      navigate(redirect?.startsWith("/") ? redirect : "/customer-dashboard")
     }
-    catch (error) {
-      console.log(error)
+    catch {
+      setError(NETWORK_ERROR_MESSAGE)
+    } finally {
+      setIsSubmitting(false)
     }
   }
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
   return (
     <AuthLayout>
       <form className="login-page-form" onSubmit={handleSubmit}>
@@ -50,6 +59,7 @@ function LoginPage() {
             placeholder="you@example.com"
             autoComplete="email"
             icon={mailIcon}
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
           <PasswordField
@@ -57,6 +67,7 @@ function LoginPage() {
             label="Password"
             placeholder="Enter your password"
             autoComplete="current-password"
+            value={password}
             onChange={(e) => setPassword(e.target.value)}
             labelAction={
               <a href="/forgot-password" className="login-page-link">
@@ -66,8 +77,14 @@ function LoginPage() {
           />
         </div>
 
-        <Button type="submit" className="login-page-submit">
-          Log in
+        <label className="login-page-remember">
+          <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} />
+          Remember me
+        </label>
+        {error && <div role="alert"><FieldMessage>{error}</FieldMessage></div>}
+
+        <Button type="submit" className="login-page-submit" disabled={isSubmitting}>
+          {isSubmitting ? "Logging in…" : "Log in"}
         </Button>
 
         <div className="login-page-divider">

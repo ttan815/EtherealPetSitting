@@ -1,6 +1,6 @@
 // Registers the login account routes API endpoints.
 import express from "express";
-import loginAccount, { getLoginSession } from "../controllers/login-account-controller.js"
+import loginAccount, { getLoginSession, logoutAccount } from "../controllers/login-account-controller.js"
 import { rateLimit } from "express-rate-limit"
 const router = express.Router();
 const limiter = rateLimit({
@@ -15,5 +15,6 @@ const limiter = rateLimit({
 })
 router.post("/", limiter, (req, res) => loginAccount(req, res)); // Only fills in parameters for req and res, rest is left to default values.
 router.get("/session", getLoginSession)
+router.post("/session/logout", logoutAccount)
 
 export default router;

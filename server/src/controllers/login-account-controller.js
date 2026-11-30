@@ -105,4 +105,18 @@ export async function getLoginSession(req, res) {
     }
 }
 
+export function logoutAccount(req, res) {
+    req.session.destroy((error) => {
+        if (error) {
+            return res.status(500).send({ Message: "Failed to end session." })
+        }
+        res.clearCookie("session_id", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+        })
+        return res.status(200).send({ Message: "Logged out." })
+    })
+}
+
 export default loginAccount;
