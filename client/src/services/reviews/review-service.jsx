@@ -35,6 +35,7 @@ const APPROVED_REVIEWS = [
     { id: "review-jon", rating: 4, petName: "Biscuit", text: "Easy booking and great communication.", customerName: "Jon D.", service: "Dog Walking", approvedAt: () => new Date(Date.now() - 3 * REVIEW_DAY_MS) },
 ];
 let approvedReviews = APPROVED_REVIEWS.map((review) => ({ ...review, approvedAt: review.approvedAt() }));
+let rejectedReviews = [];
 
 const REJECTED_REVIEWS = [
     { id: "review-kevin-walk", rating: 5, petName: "Max", text: "Great walks! Text me anytime at (510) 555-0187 if you have openings.", customerName: "Kevin P.", service: "Dog Walking", reason: "Your review included a phone number, so we couldn’t post it. Feel free to submit it again without it!", rejectedAt: new Date(2026, 8, 26) },
