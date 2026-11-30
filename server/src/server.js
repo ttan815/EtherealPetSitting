@@ -11,18 +11,18 @@ import MongoStore from "connect-mongo";
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5002;
+const PORT = Number(process.env.PORT) || 5002;
+const HOST = "0.0.0.0";
+const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 
 connectDB();
 
-// Remove this Later, For Testing
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: CLIENT_ORIGIN,
     credentials: true, // Tells the browser to include cookies when making a request.
   })
 );
-// -------
 
 app.use(express.json());
 
@@ -44,8 +44,8 @@ app.use(session({
 }))
 app.use("/api/create-account", createAccountRoutes);
 app.use("/api/login-account", loginAccountRoutes)
-app.listen(PORT, run);
+app.listen(PORT, HOST, run);
 
 function run() {
-  console.log(`Server running on port: ${PORT}`);
+  console.log(`Server running on ${HOST}:${PORT}`);
 }

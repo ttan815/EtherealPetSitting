@@ -1,16 +1,25 @@
-# React + Vite
+# Ethereal Pet Sitting — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the React frontend, built with Vite.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From this directory, install dependencies and start Vite:
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The API defaults to `http://localhost:5002/api`. To override it locally, copy `.env.example` to `.env` and set `VITE_API_URL` to your API base URL. Do not put secrets in `VITE_*` variables; they are included in browser code.
 
-## Expanding the ESLint configuration
+## Production deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Build command: `npm run build`
+- Output/publish directory: `dist`
+- Set the hosting provider's build-time environment variable `VITE_API_URL` to the deployed backend's public base URL, including `/api` (for example, `https://api.example.com/api`). Rebuild after changing it.
+- Configure the backend's `CLIENT_ORIGIN` to the exact deployed frontend origin (for example, `https://your-site.example`), without a trailing slash.
+- The app uses React Router's `BrowserRouter`; configure the static host to rewrite unknown paths to `/index.html`. The `public/_redirects` file provides this fallback on hosts that support the `_redirects` convention. For other hosts, configure an equivalent SPA fallback in that provider's settings.
+- Deploy over HTTPS, then test sign-in and account creation and check browser developer tools for failed API requests or CORS errors.
+
+You can test the production build locally with `npm run preview` after `npm run build`.
