@@ -3,6 +3,7 @@ import PageHeader from "../../parent-component/PageHeader";
 import Button from "../../parent-component/Button";
 import AvailabilityPopup from "../../popup/AdminAvailabilityPopup";
 import {
+    approveAvailability,
     disapproveAvailability,
     getAvailability,
     getAvailabilityOptions,
@@ -12,13 +13,16 @@ import {
 } from "../../../services/owner-dashboard/availability-service";
 import "../../../styles/owner-dashboard/availability/Availability.css";
 import AvailabilityToolbar from "./AvailabilityToolbar";
+import AvailabilityTable from "./OwnerAvailabilityTable";
 import { getCachedTempAuthSession } from "../../../services/auth/temp-auth-service";
+import { ADMIN_AVAILABILITY_CHIPS } from "../../../constants/availability/availability";
 import "../../../styles/employee-dashboard/Availability.css";
 
-/** Renders an employee's availability requests and status.
+/**
+ * Renders an employee's availability requests and status with one filter toolbar and a table.
  * @param {Object} props Component props.
  * @param {string} [props.currentAdmin=""] Current employee display name.
- * @param {"employee"} [props.role="employee"] Viewer role used to scope availability data.
+ * @param {"employee"} [props.role="employee"] Role used to scope availability data.
  * @returns {JSX.Element} The employee availability section.
  */
 export default function Availability({ currentAdmin = "", role = "employee" }) {
@@ -32,8 +36,7 @@ export default function Availability({ currentAdmin = "", role = "employee" }) {
     const [popup, setPopup] = useState(null);
 
     useEffect(() => {
-        if (!toast) return;
-
+        if (!toast) return undefined;
         const timer = setTimeout(() => setToast(""), 3000);
         return () => clearTimeout(timer);
     }, [toast]);
@@ -65,11 +68,11 @@ export default function Availability({ currentAdmin = "", role = "employee" }) {
     }
 
     function handleRemove() {
-            const result = removeAvailability(popup.slot.id);
-            if (!result.ok) return;
-            setSlots((list) => list.filter((s) => s.id !== popup.slot.id));
-            setToast("Availability removal requested");
-            closePopup();
+        const result = removeAvailability(popup.slot.id);
+        if (!result.ok) return;
+        setSlots((previousSlots) => previousSlots.filter((slot) => String(slot.id) !== String(popup.slot.id)));
+        setToast("Availability removal requested");
+        closePopup();
     }
 
     function handleDisapprove(reason) {
@@ -80,23 +83,43 @@ export default function Availability({ currentAdmin = "", role = "employee" }) {
         closePopup();
     }
 
+    const chipStatus = ADMIN_AVAILABILITY_CHIPS.find((chip) => chip.key === activeChip)?.status;
+    const visibleSlots = slots.filter((slot) =>
+        (!chipStatus || slot.status === chipStatus)
+        && (service === "all" || slot.service === service)
+    );
+    const handlers = {
+        onEdit: (slot) => setPopup({ mode: "edit", slot }),
+        onCancelRequest: (slot) => {
+            const result = removeAvailability(slot.id);
+            if (!result.ok) return;
+            setSlots((previousSlots) => previousSlots.filter((item) => String(item.id) !== String(slot.id)));
+            setToast("Availability request cancelled");
+        },
+        onApprove: (slot) => {
+            const result = approveAvailability(slot.id);
+            if (!result.ok) return;
+            replaceSlot({ id: slot.id, status: "approved" });
+            setToast("Availability approved");
+        },
+        onDisapprove: (slot) => setPopup({ mode: "disapprove", slot }),
+        onRequestRemoval: (slot) => setPopup({ mode: "remove", slot }),
+        onRequestAgain: (slot) => setPopup({ mode: "edit", slot }),
+    };
+
     return (
         <section className="av-page">
-            
-
             <PageHeader
                 title="My Availability"
-                actionButton={
-                    <Button
-                        type="button"
-                        onClick={() => {
-                            setToast("");
-                            setRequestOpen(true);
-                        }}
-                    >
+                subtitle="Approve requests, add or edit availability, and assign customers."
+                actionButton={(
+                    <Button type="button" onClick={() => {
+                        setToast("");
+                        setRequestOpen(true);
+                    }}>
                         Request availability
                     </Button>
-                }
+                )}
             />
 
             <AvailabilityToolbar
@@ -107,6 +130,8 @@ export default function Availability({ currentAdmin = "", role = "employee" }) {
                 onServiceChange={setService}
                 services={services}
             />
+
+            <AvailabilityTable slots={visibleSlots} handlers={handlers} />
 
             {requestOpen && (
                 <AvailabilityPopup
@@ -134,16 +159,6 @@ export default function Availability({ currentAdmin = "", role = "employee" }) {
                     onDisapprove={handleDisapprove}
                 />
             )}
-            
-            <AvailabilityToolbar
-                slots={slots}
-                activeChip={activeChip}
-                onChipChange={setActiveChip}
-                service={service}
-                onServiceChange={setService}
-                services={services}
-            />
         </section>
-            
     );
 }
