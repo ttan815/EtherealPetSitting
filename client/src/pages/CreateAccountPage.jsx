@@ -15,6 +15,7 @@ import phoneIcon from "../assets/icons/phone.svg";
 import { CREATE_ACCOUNT_URL, NETWORK_ERROR_MESSAGE } from "../constants/shared/api";
 import { EMPTY_CREATE_ACCOUNT_FORM } from "../constants/auth/auth-forms";
 import { createAccount as createAccountRequest } from "../services/auth/auth-service";
+import { useAuth } from "../context/AuthContext";
 import "../styles/create-account/CreateAccountPage.css";
 
 // Visitor sign up screen. All checks happen on the server; this page only
@@ -34,6 +35,7 @@ function CreateAccountPage({ apiUrl = CREATE_ACCOUNT_URL, onSuccess }) {
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
+  const { refreshSession } = useAuth();
 
   function updateField(name, value) {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -69,9 +71,15 @@ function CreateAccountPage({ apiUrl = CREATE_ACCOUNT_URL, onSuccess }) {
         return;
       }
 
-      // The server logs the visitor in after creating the account
+      // The server creates an authenticated session after account creation.
+      const isLoggedIn = await refreshSession();
+      if (!isLoggedIn) {
+        setFormError("Your account was created, but we couldn't sign you in. Please log in.");
+        return;
+      }
+
       onSuccess?.(result.data);
-      navigate("/");
+      navigate("/customer-dashboard");
     } catch {
       setFormError(NETWORK_ERROR_MESSAGE);
     } finally {
