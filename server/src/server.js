@@ -14,6 +14,8 @@ const app = express();
 const PORT = Number(process.env.PORT) || 5002;
 const HOST = "0.0.0.0";
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+const KEEP_ALIVE_INTERVAL_MS = 13 * 60 * 1000;
+const HEALTH_CHECK_URL = `${(process.env.BACKEND_URL || `http://127.0.0.1:${PORT}`).replace(/\/$/, "")}/health`;
 
 connectDB();
 
@@ -25,6 +27,12 @@ app.use(
 );
 
 app.use(express.json());
+
+// Use for Self Ping, Remove this Later
+app.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+// ========
 
 // Configure the session
 app.use(session({
@@ -45,6 +53,20 @@ app.use(session({
 app.use("/api/create-account", createAccountRoutes);
 app.use("/api/login-account", loginAccountRoutes)
 app.listen(PORT, HOST, run);
+
+// Self Ping to Keep Server Alive
+// Remove this Later
+setInterval(async () => {
+  try {
+    const response = await fetch(HEALTH_CHECK_URL);
+    if (!response.ok) {
+      console.warn(`Keep-alive ping returned HTTP ${response.status}`);
+    }
+  } catch (error) {
+    console.warn("Keep-alive ping failed:", error.message);
+  }
+}, KEEP_ALIVE_INTERVAL_MS);
+// =============================
 
 function run() {
   console.log(`Server running on ${HOST}:${PORT}`);
