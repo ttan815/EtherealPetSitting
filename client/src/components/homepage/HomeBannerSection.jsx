@@ -42,9 +42,11 @@ export default function HomeBannerSection() {
             <Button variant="tan" href={bookingHref} className="hero-button">
               Book an Appointment
             </Button>
-            <Button variant="outline-light" href="/create-account" className="hero-button">
-              Create Account
-            </Button>
+            {user?.role !== "customer" && (
+              <Button variant="outline-light" href="/create-account" className="hero-button">
+                Create Account
+              </Button>
+            )}
           </div>
           <p className="hero-note">A small deposit secures your booking.</p>
 

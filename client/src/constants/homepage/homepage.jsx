@@ -19,7 +19,7 @@ export const HOMEPAGE_SECTION_LINKS = [
 export const HOMEPAGE_QUICK_LINKS = [
     { label: "Home", href: "#home" },
     { label: "Our Services", href: "#services" },
-    { label: "About Angelena", href: "#about" },
+    { label: "About Us", href: "#about" },
     { label: "Reviews", href: "#reviews" },
     { label: "Log In", href: "/login" },
     { label: "Create Account", href: "/create-account" },

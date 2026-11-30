@@ -41,7 +41,7 @@ const HomePage = () => {
             <main className="home-page">
                 <HomeBannerSection/>
                 <ServiceSection/>
-                <AboutSection/>
+                <AboutSection isLoggedIn={role === "customer"} />
                 <ReviewsSection />
             </main>
             <Footer/>
