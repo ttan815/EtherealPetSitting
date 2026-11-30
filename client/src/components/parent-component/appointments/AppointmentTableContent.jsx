@@ -33,7 +33,7 @@ export function StatusPill({ status }) {
     );
 }
 
-// table columns; ownerOnly columns are dropped when the viewer is an admin
+// table columns; ownerOnly columns are dropped when the viewer is an employee
 // TODO: reusable <DataTable> component not available
 const APPOINTMENT_COLUMNS = [
     { key: "pet", label: "Pet & customer" },
@@ -47,7 +47,7 @@ const APPOINTMENT_COLUMNS = [
 
 /**
  * Returns the columns a viewer is allowed to see.
- * @param {string} role Who is viewing, "owner" or "admin".
+ * @param {string} role Who is viewing, "owner" or "employee".
  * @returns {Array<Object>} The visible columns, in display order.
  */
 export function getAppointmentColumns(role = "owner") {
@@ -60,7 +60,7 @@ export function getAppointmentColumns(role = "owner") {
  * @param {string} activeTab The selected tab, used for the empty message.
  * @param {Object} handlers Row action callbacks passed to AppointmentRowActions.
  * @param {Array<string>} sitters Sitter names for the Assign Sitter dropdown.
- * @param {string} role Who is viewing, "owner" or "admin"; admins do not see the Price column or the Assign Sitter dropdown.
+ * @param {string} role Who is viewing, "owner" or "employee"; employees do not see the Price column or the Assign Sitter dropdown.
  * @returns {JSX.Element} The table.
  */
 export default function AppointmentTable({ appointments, activeTab, handlers, sitters, role = "owner" }) {

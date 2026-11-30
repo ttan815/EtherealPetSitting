@@ -1,5 +1,10 @@
 // Temporary availability data and service adapters.
-import { formatDate, formatTime } from "../../components/owner-dashboard/availability/AvailabilityTable";
+import { formatTime } from "./appointment-service";
+
+function formatDate(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
 
 /**
  * Validates availability form values and checks for overlapping slots.

@@ -1,7 +1,7 @@
 // appointment details popup, moved here from the owner AppointmentTable file
 // shared by the owner and admin appointments pages and calendars; admins never see payment details
 import PopupFrame from "./PopupFrame";
-import { StatusPill } from "../owner-dashboard/appointments/AppointmentTable";
+import { StatusPill } from "../parent-component/appointments/AppointmentTable";
 import { assignSitter, formatDay, formatTime } from "../../services/owner-dashboard/appointment-service";
 import "../../styles/owner-dashboard/appointments/Appointments.css";
 

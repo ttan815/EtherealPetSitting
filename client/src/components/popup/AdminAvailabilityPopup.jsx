@@ -1,8 +1,13 @@
 // Renders the Add / Edit / Assign / Remove / Disapprove popups for the owner's Availability section (DT-325).
 import { useEffect, useState } from "react";
-import { formatDate, formatTime } from "../owner-dashboard/availability/AvailabilityTable";
+import { formatTime } from "../../services/owner-dashboard/appointment-service";
 import { AVAILABILITY_EMPTY_FORM, AVAILABILITY_ICON_PROPS } from "../../constants/availability/availability";
 import { validateAvailability } from "../../services/owner-dashboard/availability-service";
+
+function formatDate(iso) {
+    const [year, month, day] = iso.split("-").map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
 
 const CalendarIcon = () => <svg {...AVAILABILITY_ICON_PROPS}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>;
 const UserIcon = () => <svg {...AVAILABILITY_ICON_PROPS}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>;

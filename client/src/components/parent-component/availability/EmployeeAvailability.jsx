@@ -3,7 +3,6 @@ import PageHeader from "../../parent-component/PageHeader";
 import Button from "../../parent-component/Button";
 import AvailabilityPopup from "../../popup/AdminAvailabilityPopup";
 import {
-    approveAvailability,
     disapproveAvailability,
     getAvailability,
     getAvailabilityOptions,
@@ -13,13 +12,17 @@ import {
 } from "../../../services/owner-dashboard/availability-service";
 import "../../../styles/owner-dashboard/availability/Availability.css";
 import AvailabilityToolbar from "./AvailabilityToolbar";
-import AvailabilityTable from "./AvailabilityTable";
 import { getCachedTempAuthSession } from "../../../services/auth/temp-auth-service";
-import { ADMIN_AVAILABILITY_CHIPS } from "../../../constants/availability/availability";
 import "../../../styles/employee-dashboard/Availability.css";
 
-export default function Availability({ currentAdmin = "" }) {
-    const [slots, setSlots] = useState(() => getAvailability({ role: "admin", adminId: getCachedTempAuthSession()?.email }));
+/** Renders an employee's availability requests and status.
+ * @param {Object} props Component props.
+ * @param {string} [props.currentAdmin=""] Current employee display name.
+ * @param {"employee"} [props.role="employee"] Viewer role used to scope availability data.
+ * @returns {JSX.Element} The employee availability section.
+ */
+export default function Availability({ currentAdmin = "", role = "employee" }) {
+    const [slots, setSlots] = useState(() => getAvailability({ role, adminId: getCachedTempAuthSession()?.email }));
     const [{ services }] = useState(getAvailabilityOptions);
     const [activeChip, setActiveChip] = useState("all");
     const [service, setService] = useState("all");
@@ -42,13 +45,6 @@ export default function Availability({ currentAdmin = "" }) {
         setToast("Availability request sent");
     }
 
-    const chipStatus = ADMIN_AVAILABILITY_CHIPS.find((chip) => chip.key === activeChip)?.status;
-    const visibleSlots = slots.filter((slot) =>
-        (!chipStatus || slot.status === chipStatus) &&
-        (service === "all" || slot.service === service)
-    );
-
-
     function replaceSlot(updated) {
         if (!updated) return;
         setSlots((previousSlots) => previousSlots.map((slot) =>
@@ -60,25 +56,6 @@ export default function Availability({ currentAdmin = "" }) {
         setPopup(null);
     }
 
-    // Keep callback names aligned with AvailabilityTable's status-specific actions.
-    const handlers = {
-        onEdit: (slot) => setPopup({ mode: "edit", slot }),
-        onCancelRequest: (slot) => {
-            const result = removeAvailability(slot.id);
-            if (!result.ok) return;
-            setSlots((previousSlots) => previousSlots.filter((item) => String(item.id) !== String(slot.id)));
-            setToast("Availability request cancelled");
-        },
-        onApprove(slot) {
-            const result = approveAvailability(slot.id);
-            if (!result.ok) return;
-            replaceSlot({ id: slot.id, status: "approved", reason: undefined });
-            setToast("Availability approved");
-        },
-        onDisapprove: (slot) => setPopup({ mode: "disapprove", slot }),
-        onRequestRemoval: (slot) => setPopup({ mode: "remove", slot }),
-        onRequestAgain: (slot) => setPopup({ mode: "edit", slot }),
-    };
     function handleSave(data) {
         const updated = updateAvailability(popup.slot.id, data);
         if (!updated) return;
@@ -158,7 +135,14 @@ export default function Availability({ currentAdmin = "" }) {
                 />
             )}
             
-            <AvailabilityTable slots={visibleSlots} handlers={handlers} />
+            <AvailabilityToolbar
+                slots={slots}
+                activeChip={activeChip}
+                onChipChange={setActiveChip}
+                service={service}
+                onServiceChange={setService}
+                services={services}
+            />
         </section>
             
     );

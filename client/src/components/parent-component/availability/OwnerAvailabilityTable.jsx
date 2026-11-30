@@ -2,7 +2,7 @@
 import DataTable from "../../parent-component/DataTable";
 import StatusPill from "../../parent-component/StatusPill";
 import Button from "../../form/Button";
-import { formatDate, formatTime } from "../../owner-dashboard/availability/AvailabilityTable";
+import { formatTime } from "../../../services/owner-dashboard/appointment-service";
 import { ADMIN_AVAILABILITY_STATUS_LABELS } from "../../../constants/availability/availability";
 import dotIcon from "../../../assets/icons/dot-attention.svg";
 import "../../../styles/employee-dashboard/AvailabilityTable.css";
@@ -14,6 +14,11 @@ const STATUS_VARIANTS = {
     approved: "success",
     disapproved: "danger",
 };
+
+function formatDate(iso) {
+    const [year, month, day] = iso.split("-").map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
 
 // Buttons for each status: [label, button variant, handler name]
 const STATUS_ACTIONS = {

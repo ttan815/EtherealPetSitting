@@ -4,16 +4,16 @@ import { useCallback, useState } from "react";
 import NotificationsPage from "../components/parent-component/notifications/NotificationsPage";
 import { NotificationsProvider } from "../components/parent-component/notifications/NotificationsContext";
 import OwnerSidebarNav from "../components/owner-dashboard/OwnerSidebarNav";
-import Dashboard from "../components/owner-dashboard/main/Dashboard";
-import Calender  from "../components/owner-dashboard/calender/Calender";
-import Appointments from "../components/owner-dashboard/appointments/Appointments"
-import CustomersAndPets from "../components/owner-dashboard/customers-and-pets/CustomersAndPets"
-import Reviews from "../components/owner-dashboard/reviews/Reviews"
-import Availability from "../components/owner-dashboard/availability/Availability"
-import Revenue from "../components/owner-dashboard/revenue/Revenue"
-import ManageAdmins from "../components/owner-dashboard/manage-admins/ManageAdmins"
-import AuditLog from "../components/owner-dashboard/audit-log/AuditLog"
-import Settings from "../components/owner-dashboard/settings/Settings"
+import Main from "../components/owner-dashboard/Main";
+import Calender from "../components/owner-dashboard/Calender";
+import Appointment from "../components/owner-dashboard/Appointment";
+import CustomersAndPets from "../components/owner-dashboard/CustomersAndPets";
+import Review from "../components/owner-dashboard/Review";
+import Availability from "../components/owner-dashboard/Availability";
+import Revenue from "../components/owner-dashboard/Revenue";
+import ManageAdmins from "../components/owner-dashboard/ManageAdmins";
+import AuditLog from "../components/owner-dashboard/AuditLog";
+import Settings from "../components/owner-dashboard/Settings";
 import SidebarProfile from "../components/parent-component/SidebarProfile";
 import { NewAppointmentProvider } from "../context/NewAppointmentProvider";
 import { OWNER_SECTION_TITLES } from "../constants/owner/owner-dashboard";
@@ -51,15 +51,15 @@ function OwnerDashboard() {
     function renderSection() {
         switch (activeSection) {
             case "dashboard":
-                return <Dashboard onNavigate={handleSelectSection}/>;
+                return <Main onNavigate={handleSelectSection}/>;
             case "calender":
                 return <Calender/>;
             case "appointments":
-                return <Appointments onRequestCountChange={handleAppointmentRequestCount}/>;
+                return <Appointment onRequestCountChange={handleAppointmentRequestCount}/>;
             case "customers_and_pets":
                 return <CustomersAndPets/>
             case "reviews":
-                return <Reviews/>
+                return <Review/>
             case "manage_admins":
                 return <ManageAdmins/>;
             case "audit_log":

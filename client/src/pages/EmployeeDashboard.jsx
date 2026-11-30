@@ -4,12 +4,12 @@ import { useCallback, useState } from "react";
 import NotificationsPage from "../components/parent-component/notifications/NotificationsPage";
 import { NotificationsProvider } from "../components/parent-component/notifications/NotificationsContext";
 import EmployeeSidebarNav from "../components/employee-dashboard/EmployeeSidebarNav";
-import Dashboard from "../components/employee-dashboard/main/Dashboard";
-import Calender from "../components/employee-dashboard/calender/Calender";
-import Appointments from "../components/employee-dashboard/appointments/Appointment"
-import CustomersAndPets from "../components/owner-dashboard/customers-and-pets/CustomersAndPets";
-import Reviews from "../components/employee-dashboard/reviews/Review"
-import Availability from "../components/employee-dashboard/availability/Availability"
+import Main from "../components/employee-dashboard/Main";
+import Calender from "../components/employee-dashboard/Calender";
+import Appointment from "../components/employee-dashboard/Appointment";
+import CustomersAndPets from "../components/employee-dashboard/CustomersAndPets";
+import Review from "../components/parent-component/reviews/SharedReview";
+import Availability from "../components/parent-component/availability/SharedAvailability";
 import SidebarProfile from "../components/parent-component/SidebarProfile";
 import { NewAppointmentProvider } from "../context/NewAppointmentProvider";
 import { getPendingOwnerRequestCounts } from "../services/owner-dashboard/dashboard-service";
@@ -48,15 +48,15 @@ function EmployeeDashboard() {
     function renderSection() {
         switch (activeSection) {
             case "dashboard":
-                return <Dashboard onNavigate={handleSelectSection} />;
+                return <Main onNavigate={handleSelectSection} />;
             case "calender":
                 return <Calender />;
             case "appointments":
-                return <Appointments onRequestCountChange={handleAppointmentRequestCount} />;
+                return <Appointment onRequestCountChange={handleAppointmentRequestCount} />;
             case "reviews":
-                return <Reviews />
+                return <Review role="employee" />
             case "availability":
-                return <Availability currentAdmin={currentAdmin} />;
+                return <Availability role="employee" currentAdmin={currentAdmin} />;
             case "notifications":
                 return <NotificationsPage onBack={() => setActiveSection(previousSection)} />;
             case "customers_and_pets":
