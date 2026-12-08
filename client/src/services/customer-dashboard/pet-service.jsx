@@ -41,7 +41,7 @@ const SAVED_PETS = [
  * @returns {Array<Object>} The customer's saved pets and care details.
  */
 export function getSavedPets() {
-  return SAVED_PETS;
+  return SAVED_PETS.map((pet) => ({ ...pet }));
 }
 
 /**
@@ -100,7 +100,37 @@ export function addCustomerPet(pet) {
 /** Saves updates made in the customer dashboard pet editor. */
 export function updateEditablePetProfile(changes) {
   Object.assign(EDITABLE_PET_PROFILE, changes);
+  const saved = SAVED_PETS.find((pet) => String(pet.id) === String(changes.id) || pet.name === changes.name);
+  if (saved) Object.assign(saved, {
+    name: changes.name,
+    age: changes.age,
+    breed: changes.breed,
+    medication: changes.medication,
+    diet: changes.diet,
+    allergies: changes.allergy,
+    medicalConditions: changes.medicalConditions,
+    careInstructions: changes.instructions,
+  });
   return { ...EDITABLE_PET_PROFILE };
+}
+
+export function getEditablePetProfileById(petId) {
+  const saved = SAVED_PETS.find((pet) => String(pet.id) === String(petId));
+  return saved ? {
+    ...getEditablePetProfile(),
+    ...saved,
+    allergy: saved.allergies ?? "",
+    instructions: saved.careInstructions ?? "",
+    veterinarian: EDITABLE_PET_PROFILE.veterinarian,
+    clinic: EDITABLE_PET_PROFILE.clinic,
+    phone: EDITABLE_PET_PROFILE.phone,
+    emergencyVetName: EDITABLE_PET_PROFILE.emergencyVetName,
+    emergencyVetClinic: EDITABLE_PET_PROFILE.emergencyVetClinic,
+    emergencyVetPhone: EDITABLE_PET_PROFILE.emergencyVetPhone,
+    likes: EDITABLE_PET_PROFILE.likes,
+    dislikes: EDITABLE_PET_PROFILE.dislikes,
+    notes: EDITABLE_PET_PROFILE.notes,
+  } : getEditablePetProfile();
 }
 
 const EDITABLE_PET_PROFILE = {

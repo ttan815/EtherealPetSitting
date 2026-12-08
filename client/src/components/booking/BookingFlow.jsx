@@ -101,6 +101,14 @@ export default function BookingFlow() {
         onBack={() => setStep(2)}
         onContinue={finishAppointment}
         onAddAnother={startAnotherService}
+        onEditPet={(petId) => navigate("/customer-dashboard", {
+          state: {
+            section: "pets",
+            editPetId: petId,
+            returnTo: `${location.pathname}${location.search}`,
+            bookingReturnState: { ...location.state, step: 3 },
+          },
+        })}
       />
     );
   }

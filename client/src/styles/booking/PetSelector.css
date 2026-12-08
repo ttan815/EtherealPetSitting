@@ -42,7 +42,7 @@
   color: var(--color-brown);
 }
 
-/* One pet chip: the switch button plus an optional "×" inside the same pill */
+/* One pet chip: selecting toggles the highlighted state */
 .pet-chip {
   display: flex;
   align-items: center;
@@ -59,6 +59,18 @@
 .pet-chip.is-active {
   border-color: var(--color-brown);
   background: var(--color-brown);
+}
+
+.pet-chip.is-active .pet-chip-name {
+  color: var(--color-blush);
+}
+
+.pet-chip.is-active .pet-chip-subtitle {
+  color: var(--color-ring);
+}
+
+.pet-chip.is-active .pet-chip-edit {
+  color: var(--color-blush);
 }
 
 .pet-chip-main {
@@ -84,13 +96,13 @@
   background: rgba(206, 182, 144, 0.5);
 }
 
-.pet-chip.is-active .pet-chip-photo {
-  background: var(--color-blush);
-}
-
 .pet-chip-photo img,
 .pet-chip-done {
   display: block;
+}
+
+.pet-chip.is-active .pet-chip-photo img {
+  filter: brightness(0);
 }
 
 .pet-chip-text {
@@ -109,42 +121,15 @@
   color: var(--color-brown);
 }
 
-.pet-chip.is-active .pet-chip-name {
-  color: var(--color-blush);
-}
-
-.pet-chip.is-active .pet-chip-subtitle {
-  color: var(--color-ring);
-}
-
-/* "×" sits at the end of the pill */
-.pet-chip-remove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  margin: 0 12px 0 -6px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: none;
+.pet-chip-edit {
+  flex-shrink: 0;
+  margin: 0 12px 0 0;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--color-brown);
-  font-size: 18px;
-  line-height: 1;
   cursor: pointer;
-}
-
-.pet-chip-remove:hover {
-  background: rgba(206, 182, 144, 0.4);
-}
-
-.pet-chip.is-active .pet-chip-remove {
-  color: var(--color-blush);
-}
-
-.pet-chip.is-active .pet-chip-remove:hover {
-  background: rgba(249, 239, 237, 0.18);
 }
 
 /* Dashed "+ New pet" / "+ Luna" chips */

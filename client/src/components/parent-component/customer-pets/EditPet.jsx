@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { getEditablePetProfile, updateEditablePetProfile } from "../../../services/customer-dashboard/pet-service";
+import { getEditablePetProfile, getEditablePetProfileById, updateEditablePetProfile } from "../../../services/customer-dashboard/pet-service";
 import "../../../styles/customer-dashboard/manage-pet/EditPet.css";
-
-const initialPet = getEditablePetProfile();
 
 function SectionHeading({ icon, title, subtitle }) {
   return (
@@ -105,7 +103,8 @@ function Modal({ title, message, onClose, onConfirm, confirmText }) {
  * @param {Function} props.setCurrentView Changes the customer dashboard view.
  * @returns {JSX.Element} The edit-pet form.
  */
-export default function EditPet( {setCurrentView} ) {
+export default function EditPet({ setCurrentView, returnTo, onReturn, petId }) {
+  const initialPet = petId ? getEditablePetProfileById(petId) : getEditablePetProfile();
   const [pet, setPet] = useState(initialPet);
   const [modal, setModal] = useState("");
   const [toast, setToast] = useState(false);
@@ -123,7 +122,11 @@ export default function EditPet( {setCurrentView} ) {
   );
 
   const saveChanges = () => {
-    updateEditablePetProfile(pet);
+    updateEditablePetProfile({ ...pet, id: petId ?? pet.id });
+    if (returnTo && onReturn) {
+      onReturn();
+      return;
+    }
     setToast(true);
     window.setTimeout(() => {
       setToast(false);

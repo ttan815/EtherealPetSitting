@@ -59,7 +59,11 @@ function CustomerDashboard() {
                     />
                 );
             case "pets":
-                return <Pets />;
+                return <Pets
+                    editPetId={location.state?.editPetId}
+                    returnTo={location.state?.returnTo}
+                    onReturn={() => navigate(location.state.returnTo, { state: location.state.bookingReturnState })}
+                />;
             case "profile":
                 return <Profile />;
             case "book":

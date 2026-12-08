@@ -1,6 +1,106 @@
 /* Booking step 3: Pet & Care Details. The page frame is in BookingLayout.css */
 
-/* One big card: pet chips on top, the selected pet's form below */
+/* Booking step 3: Pet & Care Details. The page frame is in BookingLayout.css */
+.pet-reminder {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 18px 22px;
+  overflow: hidden;
+  border: 1px solid rgba(206, 182, 144, 0.65);
+  border-radius: 16px;
+  background: #f0e4dc;
+}
+
+.pet-reminder::after {
+  position: absolute;
+  top: -65px;
+  right: -42px;
+  width: 150px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(206, 182, 144, 0.16);
+  content: "";
+  pointer-events: none;
+}
+
+.pet-reminder-icon {
+  z-index: 1;
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-brown);
+  color: var(--color-cream);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.pet-reminder-content {
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pet-reminder-eyebrow {
+  margin: 0;
+  color: var(--color-brown);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.pet-reminder-content h2 {
+  margin: 0;
+  color: var(--color-dark-brown);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pet-reminder-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pet-reminder-choice {
+  min-width: 54px;
+  padding: 7px 15px;
+  border: 1px solid rgba(206, 182, 144, 0.65);
+  border-radius: var(--radius-pill);
+  background: #fffdfa;
+  color: var(--color-dark-brown);
+  cursor: pointer;
+}
+
+.pet-reminder-choice.is-selected {
+  border-color: var(--color-brown);
+  background: var(--color-brown);
+  color: var(--color-cream);
+}
+
+.pet-reminder-details {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 13px;
+  resize: vertical;
+  border: 1px solid rgba(206, 182, 144, 0.55);
+  border-radius: 10px;
+  background: #fffdfa;
+  color: var(--color-dark-brown);
+  font: inherit;
+}
+
+.pet-reminder-details::placeholder {
+  color: #ae9b7b;
+}
+
+/* Pet chip selection card */
 .pet-care-details {
   display: flex;
   flex-direction: column;

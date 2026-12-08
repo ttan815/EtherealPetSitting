@@ -76,9 +76,9 @@ function MainContent({ pets, petCountLabel, setCurrentView }) {
  * @param {Array<Object>} [props.pets] - Pets to display in the management list.
  * @returns {JSX.Element} The saved-pet management page.
  */
-function ManagePet({ pets = getCustomerPets() }) {
+function ManagePet({ pets = getCustomerPets(), editPetId, returnTo, onReturn }) {
   // Initialize Views Content
-  const [currentView, setCurrentView] = useState("main");
+  const [currentView, setCurrentView] = useState(editPetId ? "edit" : "main");
   const [petList, setPetList] = useState(pets);
   const [editing, setEditing] = useState(false);
 
@@ -104,7 +104,9 @@ function ManagePet({ pets = getCustomerPets() }) {
   else if(currentView === "add")
     return <AddPet setCurrentView={handlePetAdded}/>
   else if(currentView === "edit")
-    return <EditPet key={editing ? "editing" : "view"} setCurrentView={closeEditor}/>
+    return <EditPet key={editing ? "editing" : "view"} setCurrentView={closeEditor} returnTo={returnTo} onReturn={onReturn} petId={editPetId}/>
 }
 
-export default ManagePet;
+export default function CustomerPets({ editPetId, returnTo, onReturn }) {
+  return <ManagePet editPetId={editPetId} returnTo={returnTo} onReturn={onReturn} />;
+}

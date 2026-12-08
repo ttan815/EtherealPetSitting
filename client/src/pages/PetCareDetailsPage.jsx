@@ -3,12 +3,44 @@ import { useState } from "react";
 import BookingLayout from "../components/booking/select-service/BookingLayout";
 import BookingSummaryStrip from "../components/booking/select-pet/BookingSummaryStrip";
 import PetSelector from "../components/booking/select-pet/PetSelector";
-import PetCareForm from "../components/booking/select-pet/PetCareForm";
 import Button from "../components/form/Button";
 import { BOOKING_SERVICES } from "../constants/booking/booking-services";
 import { fromDateKey } from "../utils/calendar-dates";
-import { getSavedHouseEntry, getSavedPets } from "../services/customer-dashboard/pet-service";
+import { getSavedPets } from "../services/customer-dashboard/pet-service";
 import "../styles/booking/PetCareDetailsPage.css";
+
+function ReminderFromEli({ value, onChange }) {
+  return (
+    <section className="pet-reminder" aria-labelledby="pet-reminder-title">
+      <div className="pet-reminder-icon" aria-hidden="true">i</div>
+      <div className="pet-reminder-content">
+        <p className="pet-reminder-eyebrow">REMINDER FROM ELL</p>
+        <h2 id="pet-reminder-title">As your pet is being watched by Ell, is your dog reactive around mobility aids such as canes when on walks?</h2>
+        <div className="pet-reminder-choices" role="group" aria-label="Is your dog reactive around mobility aids?">
+          {["Yes", "No", "Not sure"].map((answer) => (
+            <button
+              key={answer}
+              type="button"
+              className={`pet-reminder-choice ${value.answer === answer ? "is-selected" : ""}`.trim()}
+              aria-pressed={value.answer === answer}
+              onClick={() => onChange({ ...value, answer })}
+            >
+              {answer}
+            </button>
+          ))}
+        </div>
+        <textarea
+          className="pet-reminder-details"
+          aria-label="Additional reminder details (optional)"
+          placeholder="Add any details we should know (optional)"
+          value={value.details}
+          onChange={(event) => onChange({ ...value, details: event.target.value })}
+          rows={1}
+        />
+      </div>
+    </section>
+  );
+}
 
 function createNewPet() {
   return {
@@ -26,13 +58,6 @@ function createNewPet() {
   };
 }
 
-// A pet gets its check once the sitter knows how to feed it;
-// new pets also need a name and type
-function isPetComplete(pet) {
-  const hasBasics = !pet.isNew || (pet.name.trim() !== "" && pet.breed.trim() !== "");
-  return hasBasics && pet.diet.trim() !== "";
-}
-
 // Step 3 of booking: care details for each pet (Figma "Customer - Pet & Care Details").
 // Starts with one saved pet; customers can add more saved pets or a new pet if needed.
 /**
@@ -40,28 +65,30 @@ function isPetComplete(pet) {
  * @param {{booking: Object, updateBooking: Function, onBack: Function, onContinue: Function}} props - Booking data and step controls.
  * @returns {JSX.Element} The pet-care details page.
  */
-export default function PetCareDetailsPage({ booking, updateBooking, onBack, onContinue, onAddAnother }) {
-  const [activePetId, setActivePetId] = useState(null);
-
+export default function PetCareDetailsPage({ booking, updateBooking, onBack, onContinue, onAddAnother, onEditPet }) {
+  const [reminder, setReminder] = useState(() => booking.reminderFromEli ?? { answer: "", details: "" });
   const services = BOOKING_SERVICES.filter((service) => booking.serviceIds.includes(service.id));
   const savedPets = getSavedPets();
   const pets = booking.pets ?? savedPets.slice(0, 1);
-  const activePet = pets.find((pet) => pet.id === activePetId) ?? pets[0];
-  const addablePets = savedPets.filter((savedPet) => !pets.some((pet) => pet.id === savedPet.id));
-  const completedPetIds = pets.filter(isPetComplete).map((pet) => pet.id);
-  const canContinue = completedPetIds.length === pets.length;
+  const canContinue = pets.length > 0;
 
   function updatePets(nextPets) {
     updateBooking({ pets: nextPets });
   }
 
-  function addPet(pet) {
-    updatePets([...pets, pet]);
-    setActivePetId(pet.id);
+  function updateReminder(nextReminder) {
+    setReminder(nextReminder);
+    updateBooking({ reminderFromEli: nextReminder });
   }
 
-  function updateActivePet(changes) {
-    updatePets(pets.map((pet) => (pet.id === activePet.id ? { ...pet, ...changes } : pet)));
+  function togglePet(petId) {
+    const selected = pets.some((pet) => String(pet.id) === String(petId));
+    if (selected) {
+      updatePets(pets.filter((pet) => String(pet.id) !== String(petId)));
+      return;
+    }
+    const petToSelect = savedPets.find((pet) => String(pet.id) === String(petId));
+    if (petToSelect) updatePets([...pets, petToSelect]);
   }
 
   function continueWithSelectedPets() {
@@ -89,30 +116,21 @@ export default function PetCareDetailsPage({ booking, updateBooking, onBack, onC
     <BookingLayout
       currentStep={3}
       title="Pet & Care Details"
-      description="Provide specific information about your pet, medication requirements, feeding instructions, and access details."
+      description="Choose which pets to include in this booking. You can update their profiles from your dashboard."
       actions={actions}
     >
       <BookingSummaryStrip services={services} date={fromDateKey(booking.dateKey)} time={booking.time} />
 
+      <ReminderFromEli value={reminder} onChange={updateReminder} />
+
       <section className="booking-panel pet-care-details" aria-labelledby="pet-selector-title">
         <PetSelector
           pets={pets}
-          activePetId={activePet.id}
-          completedPetIds={completedPetIds}
-          addablePets={addablePets}
-          onSwitch={setActivePetId}
-          onRemove={(petId) => updatePets(pets.filter((pet) => pet.id !== petId))}
-          onAdd={addPet}
-          onAddNew={() => addPet(createNewPet())}
-        />
-
-        <PetCareForm
-          key={activePet.id}
-          pet={activePet}
-          houseEntry={booking.houseEntry ?? getSavedHouseEntry()}
-          additionalTasks={booking.additionalTasks}
-          onPetChange={updateActivePet}
-          onSharedChange={updateBooking}
+          allPets={[...savedPets, ...pets.filter((pet) => pet.isNew)]}
+          activePetIds={pets.map((pet) => pet.id)}
+          onToggle={togglePet}
+          onAddNew={() => updatePets([...pets, createNewPet()])}
+          onEdit={onEditPet}
         />
       </section>
     </BookingLayout>
