@@ -139,9 +139,9 @@ The server package currently defines `start` and `dev` scripts; a dedicated auto
 
 ## Deployment
 
-The client README documents a Vite production build (`npm run build`) that outputs to `client/dist`. Configure the hosting platform to serve that directory, set the client’s `VITE_API_URL` to the deployed API base URL, and provide a single-page-app fallback to `index.html` for client-side routes. Configure the server’s `CLIENT_ORIGIN` to the deployed client origin, and deploy both services with HTTPS and securely configured environment variables.
+The application is hosted on [Render](https://render.com). The frontend is available at [https://etherealpetsitting-frontend.onrender.com/login](https://etherealpetsitting-frontend.onrender.com/login), and the backend is available at [https://etherealpetsitting-backend.onrender.com](https://etherealpetsitting-backend.onrender.com).
 
-> <Document hosting providers, production database setup, deployment configuration, environment variables, domain and CORS settings, workflow, and verified production URL.>
+The client README documents a Vite production build (`npm run build`) that outputs to `client/dist`. Configure the frontend service to serve that directory, set the client’s `VITE_API_URL` to the deployed backend API base URL (including `/api`), and provide a single-page-app fallback to `index.html` for client-side routes. Configure the server’s `CLIENT_ORIGIN` to `https://etherealpetsitting-frontend.onrender.com`, and keep production environment variables securely configured.
 
 ## CSC 191 roadmap & JIRA milestones
 
