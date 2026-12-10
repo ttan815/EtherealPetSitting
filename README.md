@@ -149,18 +149,20 @@ The client README documents a Vite production build (`npm run build`) that outpu
 
 | Milestone | JIRA epics / user stories | Backlog estimate | Target date / sprint | Completion evidence |
 | :--- | :--- | :--- | :--- | :--- |
-| <Add milestone> | <Add JIRA epic or story keys> | <Add backlog estimate> | <Add target date or sprint> | <Add completion evidence> |
-| <Add milestone> | <Add JIRA epic or story keys> | <Add backlog estimate> | <Add target date or sprint> | <Add completion evidence> |
-| <Add milestone> | <Add JIRA epic or story keys> | <Add backlog estimate> | <Add target date or sprint> | <Add completion evidence> |
-| <Add milestone> | <Add JIRA epic or story keys> | <Add backlog estimate> | <Add target date or sprint> | <Add completion evidence> |
-| <Add milestone> | <Add JIRA epic or story keys> | <Add backlog estimate> | <Add target date or sprint> | <Add completion evidence> |
-| <Add milestone> | <Add JIRA epic or story keys> | <Add backlog estimate> | <Add target date or sprint> | <Add completion evidence> |
+| When a user logs in the system should only give access to that specific person and role's dashboard so that protected information remains secured. | DT-98 | <Add backlog estimate> | Sprint 6 | <Add completion evidence> |
+| The customer can create and edit pet profiles that will be saved in the database and can be seen by the employees and owner. | DT-19 | <Add backlog estimate> | Sprint 6 | <Add completion evidence> |
+| The notification system should be set up where when an important event occurs the user should receive a notification to stay informed | DT-95 | <Add backlog estimate> | Sprint 7 | <Add completion evidence> |
+| The payment process system should be set up to allow for customers to make payments on the website when booking or paying for appointments, the payment system should be safe and secure where customers information can't be saved or stolen | DT-24 | <Add backlog estimate> | Sprint 8 | <Add completion evidence> |
+| The appointment booking process should be fully functional and working where customers can book appointments for their pets | DT-93 | <Add backlog estimate> | Sprint 8 | <Add completion evidence> |
+| The calendar should show the user upcoming appointments, with customers seeing their own appointments and with employees and the owner seeing all appointments that have been booked on the calendar with the included information about which pet it is and the instructions given by the customer. The calendar should update whenever a new appointment is added to show the new appointment on the calendar. | DT-101 | <Add backlog estimate> | Sprint 7 | <Add completion evidence> |
 
 ## Project planning
 
-- **Project board:** <Add the team JIRA project link>
-- **Product owner / team:** <Add approved team and stakeholder information>
-- **Risks, assumptions, and known limitations:** <Document project risks, assumptions, and known limitations>
+- **Project board:** https://csus-team-oqs6qem7.atlassian.net/jira/software/projects/DT/boards/1/backlog
+- Team name: Dino Nugget  
+- Product owner name: Angelena Chantengco
+- Team members: Nitin Kowdle, Sha Viseth, Tony Tan, Dua Qamar, Simran Sandhu, Sankhya Bhatt
+- **Risks, assumptions, and known limitations:** A risk is that the project will be developed until May 14, 2027. With development stopping after that date regardless of the state of the project so their is no guarantee that the project will be finished by that date and the project will be delivered as-is with no guarantees. Some assumptions are that the developers should not incur any fees or costs during development and any fees or costs during development are the responsibility of the product owner to pay. The product will be developed to run using cloud computing and any costs involved with that software are the responsibility of the product owner. Once the project is completed and delivered, neither team Dino Nugget or any representative of CSUS will be obligated to provide software maintenance or additional support. It is up to the discretion of the Developers to provide additional support.
 
 ## Contributing
 
