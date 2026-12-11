@@ -8,6 +8,8 @@
 
 Ethereal Pet Sitting is a full-stack web application for organizing pet care in one welcoming place. Pet owners can manage their pet profiles and explore a multi-step appointment-booking experience, while pet-care staff and business owners have dedicated dashboard experiences for managing day-to-day operations. The project is being developed as a team project for CSUS CSC 190–191.
 
+Built for **Ethereal Pet Sitting & Care**, a local business run by veterinary assistant Angelena Chantengco. The business currently runs on text messages and handwritten records, which leads to double bookings, missed pet-care details, and unpaid visits. This app brings booking, pet records, payments, and staff management into one place.
+
 > **Project status:** In development. Some screens and dashboard data are works in progress; see the CSC 191 planning section below for current scope.
 
 **Live demo:** https://etherealpetsitting.onrender.com/
@@ -21,15 +23,21 @@ Ethereal Pet Sitting is a full-stack web application for organizing pet care in 
 
 ## Screenshots & project visuals
 
-The application includes custom branding and pet-care illustrations in [`client/public`](client/public) and [`client/src/assets`](client/src/assets). The logo above uses the existing project asset. Add current application screenshots here when approved for sharing:
+The application includes custom branding and pet-care illustrations in [`client/public`](client/public) and [`client/src/assets`](client/src/assets). The logo above uses the existing project asset. 
 
 | Booking flow | Customer dashboard | Owner dashboard |
 | :---: | :---: | :---: |
-| <Add booking flow screenshot> | <Add customer dashboard screenshot> | <Add owner dashboard screenshot> |
+| <img width="1886" height="1038" alt="booking-step2-date-time" src="https://github.com/user-attachments/assets/f344078f-9ca4-4f44-971d-dee70968706e" /> | <img width="2048" height="1045" alt="customer-dashboard" src="https://github.com/user-attachments/assets/863141a8-2ffe-4242-9b64-e29a66868333" /> | <img width="2048" height="1115" alt="owner-dashboard" src="https://github.com/user-attachments/assets/58469876-51fc-4f3e-a5b4-05c19055f3df" /> |
 
-**Data model / ERD:** <Add the approved ERD image and a brief description of its entities and relationships>
+**Data model / ERD:** 
+<img width="756" height="558" alt="erd" src="https://github.com/user-attachments/assets/75f89acc-bd8b-440e-a266-3177aef599f5" />
+Accounts (email, bcrypt-hashed password, role) link 1:1 to PersonalInfos (name, phone) and 1:N to Sessions.
 
-**Prototype:** <Add a link to or embed the approved project prototype>
+**Prototype:** 
+
+| Home page | Pet & care details | Booking confirmed |
+| :---: | :---: | :---: |
+| <img width="1926" height="859" alt="home-page" src="https://github.com/user-attachments/assets/059e8783-73a4-40b5-bfdb-3d8368e0b021" /> | <img width="1406" height="1300" alt="booking-step3-pet-details" src="https://github.com/user-attachments/assets/2d388b01-7da5-4eb7-b6ae-78d54692ab88" /> | <img width="2048" height="601" alt="booking-confirmed" src="https://github.com/user-attachments/assets/210aaef0-78a4-4629-9c6c-e077c0bbe46e" /> |
 
 ## Technology
 
