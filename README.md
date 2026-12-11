@@ -155,12 +155,12 @@ Key CSC 191 milestones from our JIRA backlog (DT project):
 
 | Milestone | JIRA epics / user stories | Backlog estimate | Target date / sprint | Completion evidence |
 | :--- | :--- | :--- | :--- | :--- |
-| When a user logs in the system should only give access to that specific person and role's dashboard so that protected information remains secured. | DT-98 | <Add backlog estimate> | Sprint 6 | <Add completion evidence> |
-| The customer can create and edit pet profiles that will be saved in the database and can be seen by the employees and owner. | DT-19 | <Add backlog estimate> | Sprint 6 | <Add completion evidence> |
-| The notification system should be set up where when an important event occurs the user should receive a notification to stay informed | DT-95 | <Add backlog estimate> | Sprint 7 | <Add completion evidence> |
-| The payment process system should be set up to allow for customers to make payments on the website when booking or paying for appointments, the payment system should be safe and secure where customers information can't be saved or stolen | DT-24 | <Add backlog estimate> | Sprint 8 | <Add completion evidence> |
-| The appointment booking process should be fully functional and working where customers can book appointments for their pets | DT-93 | <Add backlog estimate> | Sprint 8 | <Add completion evidence> |
-| The calendar should show the user upcoming appointments, with customers seeing their own appointments and with employees and the owner seeing all appointments that have been booked on the calendar with the included information about which pet it is and the instructions given by the customer. The calendar should update whenever a new appointment is added to show the new appointment on the calendar. | DT-101 | <Add backlog estimate> | Sprint 7 | <Add completion evidence> |
+| When a user logs in the system should only give access to that specific person and role's dashboard so that protected information remains secured. | DT-98 | 12 story points | Sprint 6 | <Add completion evidence> |
+| The customer can create and edit pet profiles that will be saved in the database and can be seen by the employees and owner. | DT-19 | 24 story points | Sprint 6 | <Add completion evidence> |
+| The notification system should be set up where when an important event occurs the user should receive a notification to stay informed | DT-95 | 10 story points | Sprint 7 | <Add completion evidence> |
+| The payment process system should be set up to allow for customers to make payments on the website when booking or paying for appointments, the payment system should be safe and secure where customers information can't be saved or stolen | DT-24 | 22 story points | Sprint 8 | <Add completion evidence> |
+| The appointment booking process should be fully functional and working where customers can book appointments for their pets | DT-93 | 22 story points | Sprint 8 | <Add completion evidence> |
+| The calendar should show the user upcoming appointments, with customers seeing their own appointments and with employees and the owner seeing all appointments that have been booked on the calendar with the included information about which pet it is and the instructions given by the customer. The calendar should update whenever a new appointment is added to show the new appointment on the calendar. | DT-101 | 10 story points | Sprint 7 | <Add completion evidence> |
 
 ## Project planning
 
