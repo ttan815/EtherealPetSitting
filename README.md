@@ -50,8 +50,6 @@ Accounts (email, bcrypt-hashed password, role) link 1:1 to PersonalInfos (name, 
 | Additional server middleware | CORS, dotenv, Express rate limiting, Upstash rate limiting |
 | UI utilities | lucide-react, react-datepicker, react-hot-toast, qrcode.react |
 
-This repository does **not** currently list Tailwind CSS, PostgreSQL, JWT, or a payment provider as dependencies; they are intentionally not presented as implemented technologies.
-
 ## Notable dependencies
 
 ### Client — `client/package.json`
@@ -102,7 +100,7 @@ npm install
 
 Set up the environment variables required by the server’s database, session, and optional rate-limiting configuration. Set `VITE_API_URL` in the client environment if the API is not available at its default `http://localhost:5002/api` URL. The client team README notes that the variable should contain the API base URL, including `/api`.
 
-> <Document verified server environment variable names, local MongoDB setup, and example environment files.> Never commit real credentials or secrets. Do not put secrets in `VITE_*` variables; client variables are included in browser code.
+> Placeholder: environment variables and example .env to be documented in CSC 191. Never commit real credentials or secrets. Do not put secrets in `VITE_*` variables; client variables are included in browser code.
 
 ### Start the application
 
@@ -129,7 +127,7 @@ The server also provides `npm start` for starting without nodemon. See the packa
 3. Keep client changes in `client/` and API, database configuration, models, and routes in `server/`.
 4. Keep credentials in local environment configuration; do not commit `.env` files or expose secrets through client-side variables.
 5. Before opening a pull request, run the relevant client checks and verify the affected user flow locally.
-6. <Add team-specific naming conventions, review requirements, branch policy, JIRA issue-linking guidance, and troubleshooting instructions.>
+6. Placeholder: branch naming, review requirements, and JIRA linking to be completed in CSC 191.
 
 ## Testing & quality checks
 
@@ -143,7 +141,7 @@ npm run build
 
 The server package currently defines `start` and `dev` scripts; a dedicated automated test script is not listed in `server/package.json` at this time.
 
-> <Document the test strategy, test framework and commands, test-data setup, coverage expectations, acceptance tests, CI status, and covered critical user flows.>
+> Placeholder: test strategy, framework, and coverage to be completed in CSC 191.
 
 ## Deployment
 
@@ -153,7 +151,7 @@ The client README documents a Vite production build (`npm run build`) that outpu
 
 ## CSC 191 roadmap & JIRA milestones
 
-<Use the JIRA backlog to add prioritized CSC 191 user stories, estimates, dependencies, and target dates from the course calendar.>
+Key CSC 191 milestones from our JIRA backlog (DT project):
 
 | Milestone | JIRA epics / user stories | Backlog estimate | Target date / sprint | Completion evidence |
 | :--- | :--- | :--- | :--- | :--- |
@@ -170,7 +168,7 @@ The client README documents a Vite production build (`npm run build`) that outpu
 - Team name: Dino Nugget  
 - Product owner name: Angelena Chantengco
 - Team members: Nitin Kowdle, Sha Viseth, Tony Tan, Dua Qamar, Simran Sandhu, Sankhya Bhatt
-- **Risks, assumptions, and known limitations:** A risk is that the project will be developed until May 14, 2027. With development stopping after that date regardless of the state of the project so their is no guarantee that the project will be finished by that date and the project will be delivered as-is with no guarantees. Some assumptions are that the developers should not incur any fees or costs during development and any fees or costs during development are the responsibility of the product owner to pay. The product will be developed to run using cloud computing and any costs involved with that software are the responsibility of the product owner. Once the project is completed and delivered, neither team Dino Nugget or any representative of CSUS will be obligated to provide software maintenance or additional support. It is up to the discretion of the Developers to provide additional support.
+- **Risks, assumptions, and known limitations:** A risk is that the project will be developed until May 14, 2027. With development stopping after that date regardless of the state of the project so there is no guarantee that the project will be finished by that date and the project will be delivered as-is with no guarantees. Some assumptions are that the developers should not incur any fees or costs during development and any fees or costs during development are the responsibility of the product owner to pay. The product will be developed to run using cloud computing and any costs involved with that software are the responsibility of the product owner. Once the project is completed and delivered, neither team Dino Nugget or any representative of CSUS will be obligated to provide software maintenance or additional support. It is up to the discretion of the Developers to provide additional support.
 
 ## Contributing
 
@@ -178,4 +176,4 @@ Contributions are welcome from project team members through the team’s agreed 
 
 ## License
 
-<Confirm and add the project license>
+All rights reserved. Developed by Team Dino Nugget for Ethereal Pet Sitting & Care as part of CSUS CSC 190–191. Not licensed for reuse without permission.
